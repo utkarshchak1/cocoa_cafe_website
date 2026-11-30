@@ -1,0 +1,505 @@
+/* Color Palette for Cocoa Cafe:
+   Primary Brand Color: #3E2723 (Rich Espresso Brown)
+   Accent Color: #C87D55 (Warm Caramel / Terracotta)
+   Light Background: #FAF6F0 (Soft Cream)
+   Light Surface: #FFFFFF (Pure White)
+   Dark Background: #1C1412 (Deep Roast)
+   Dark Surface: #2B1E1A (Warm Cocoa Dark)
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #FAF6F0;
+    color: #2A1B18;
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .brand-name {
+    font-family: "Playfair Display", Georgia, serif;
+    color: #3E2723;
+}
+
+h1 {
+    font-size: 40px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+h2 {
+    font-size: 24px;
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+h3 {
+    font-size: 20px;
+    line-height: 1.35;
+    margin-bottom: 8px;
+}
+
+p {
+    margin-bottom: 12px;
+    max-width: 60ch;
+}
+
+a {
+    color: #3E2723;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #C87D55;
+}
+
+/* Sticky Header and Navigation */
+.site-header {
+    position: sticky;
+    top: 0;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E5D9CC;
+    z-index: 100;
+    padding: 12px 0;
+}
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.brand-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: #3E2723;
+}
+
+.menu-toggle-btn {
+    background-color: #3E2723;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.menu-toggle-btn:hover {
+    background-color: #C87D55;
+}
+
+.nav-list {
+    display: none;
+    list-style: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 8px;
+}
+
+.nav-list.show-menu {
+    display: flex;
+}
+
+.nav-link {
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+.nav-link:hover {
+    background-color: #FAF6F0;
+    color: #C87D55;
+}
+
+.active-page {
+    background-color: #3E2723;
+    color: #FFFFFF;
+}
+
+.active-page:hover {
+    background-color: #3E2723;
+    color: #FFFFFF;
+}
+
+.theme-btn {
+    background-color: #FAF6F0;
+    color: #3E2723;
+    border: 1px solid #3E2723;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.theme-btn:hover {
+    background-color: #3E2723;
+    color: #FFFFFF;
+}
+
+/* Hero Section */
+.hero-section {
+    background-color: #3E2723;
+    color: #FAF6F0;
+    padding: 64px 0;
+}
+
+.hero-section h1 {
+    color: #FAF6F0;
+}
+
+.hero-subtitle {
+    color: #F3E8DF;
+    font-size: 16px;
+    margin-bottom: 24px;
+}
+
+.subpage-hero {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E5D9CC;
+    padding: 48px 0;
+}
+
+/* Sections and Layout */
+.page-section {
+    padding: 56px 0;
+}
+
+.alt-surface {
+    background-color: #FFFFFF;
+    border-top: 1px solid #E5D9CC;
+    border-bottom: 1px solid #E5D9CC;
+}
+
+.section-heading {
+    margin-bottom: 28px;
+}
+
+/* Buttons and CTAs */
+.cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.cta-primary {
+    display: inline-block;
+    background-color: #C87D55;
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+.cta-primary:hover {
+    background-color: #A9623D;
+    color: #FFFFFF;
+}
+
+.cta-secondary {
+    display: inline-block;
+    background-color: #FAF6F0;
+    color: #3E2723;
+    font-weight: 700;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: 2px solid #C87D55;
+    cursor: pointer;
+}
+
+.cta-secondary:hover {
+    background-color: #C87D55;
+    color: #FFFFFF;
+}
+
+.center-cta {
+    margin-top: 28px;
+    text-align: center;
+}
+
+.center-cta.cta-group {
+    justify-content: center;
+}
+
+.text-action-link {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* Cards */
+.cafe-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5D9CC;
+    border-radius: 12px;
+    padding: 20px;
+    height: 100%;
+    box-shadow: 0 6px 18px rgba(62, 39, 35, 0.08);
+    transition: transform 0.2s ease;
+}
+
+.cafe-card:hover {
+    transform: translateY(-4px);
+}
+
+.card-img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    display: block;
+}
+
+.price-tag {
+    font-weight: 700;
+    color: #C87D55;
+    margin-bottom: 0;
+}
+
+/* Image Slider */
+.slider-box {
+    background-color: #FAF6F0;
+    border: 1px solid #E5D9CC;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.slider-img {
+    width: 100%;
+    max-width: 760px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 0 auto 14px auto;
+    display: block;
+}
+
+.slider-caption {
+    margin: 0 auto 16px auto;
+    font-weight: 600;
+}
+
+.slider-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* About Image and Visit Box */
+.about-img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.visit-box {
+    background-color: #FAF6F0;
+    border: 1px solid #E5D9CC;
+    border-radius: 12px;
+    padding: 28px;
+}
+
+.map-link-box {
+    margin-top: 16px;
+}
+
+/* Tables */
+.table-wrap {
+    overflow-x: auto;
+}
+
+.menu-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #FFFFFF;
+}
+
+.menu-table th,
+.menu-table td {
+    border: 1px solid #D8C7B8;
+    padding: 12px 14px;
+    text-align: left;
+}
+
+.menu-table th {
+    background-color: #3E2723;
+    color: #FFFFFF;
+}
+
+/* Form Styles */
+.form-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5D9CC;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 6px 18px rgba(62, 39, 35, 0.08);
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label,
+.field-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #B8A596;
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: #FFFFFF;
+    color: #2A1B18;
+}
+
+.inline-choice {
+    display: inline-block;
+    margin-right: 18px;
+    font-weight: 500;
+}
+
+.form-message {
+    font-weight: 600;
+    color: #3E2723;
+}
+
+/* Footer */
+.site-footer {
+    background-color: #3E2723;
+    color: #FAF6F0;
+    padding: 40px 0 24px 0;
+}
+
+.site-footer h3 {
+    color: #FAF6F0;
+}
+
+.site-footer a {
+    color: #F3E8DF;
+}
+
+.site-footer a:hover {
+    color: #C87D55;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-note {
+    border-top: 1px solid #5D4037;
+    padding-top: 16px;
+    font-size: 14px;
+    max-width: none;
+}
+
+/* Dark Mode Override */
+body.dark-mode {
+    background-color: #1C1412;
+    color: #F5EDE6;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode .brand-name {
+    color: #F5EDE6;
+}
+
+body.dark-mode a {
+    color: #F5EDE6;
+}
+
+body.dark-mode .site-header,
+body.dark-mode .alt-surface,
+body.dark-mode .subpage-hero,
+body.dark-mode .cafe-card,
+body.dark-mode .form-card,
+body.dark-mode .menu-table {
+    background-color: #2B1E1A;
+    color: #F5EDE6;
+    border-color: #46322B;
+}
+
+body.dark-mode .slider-box,
+body.dark-mode .visit-box,
+body.dark-mode .theme-btn {
+    background-color: #1C1412;
+    color: #F5EDE6;
+    border-color: #46322B;
+}
+
+body.dark-mode .form-group input[type="text"],
+body.dark-mode .form-group input[type="email"],
+body.dark-mode .form-group input[type="number"] {
+    background-color: #1C1412;
+    color: #F5EDE6;
+    border-color: #5D4037;
+}
+
+body.dark-mode .form-message {
+    color: #F5EDE6;
+}
+
+/* Responsive Media Queries (Mobile-First) */
+@media (min-width: 768px) {
+    h1 {
+        font-size: 44px;
+    }
+
+    .menu-toggle-btn {
+        display: none;
+    }
+
+    .nav-list {
+        display: flex;
+        flex-direction: row;
+        width: auto;
+        padding-top: 0;
+        gap: 18px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1200px) {
+    h1 {
+        font-size: 46px;
+    }
+}
