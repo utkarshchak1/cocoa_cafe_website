@@ -26,95 +26,204 @@
     </header>
 
     <main>
-        <section class="subpage-hero">
-            <div class="container">
-                <h1>Book a Table &amp; Contact Us</h1>
-                <p class="hero-subtitle">Reserve a table in Virar West or send an inquiry for your order.</p>
-            </div>
-        </section>
+       <section class="py-5 cocoa-slot-booking-section">
+  <div class="container">
+    <div class="mb-4">
+      <span class="badge rounded-pill px-3 py-2 mb-2 cocoa-pill-tag">Virar West · Table Reservation</span>
+      <h1 class="display-6 fw-semibold mb-1">Select your booking details</h1>
+      <p class="text-muted small mb-0">Choose date, guests, and session (10:00 AM – 10:30 PM), then tap a time slot below.</p>
+    </div>
 
-        <section class="page-section">
-            <div class="container">
-                <div class="row g-4">
-                    <div class="col-12 col-lg-7">
-                        <div class="form-card">
-                            <h2>Table Booking &amp; Inquiry Form</h2>
-                            <p>Fill out the form below. Replace the action link with your Google Form URL to collect submissions automatically.</p>
+    <!-- Top 3 Selectors Bar (Date, Guests, Meal/Session) -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <label for="slotDateSelect" class="form-label small text-muted mb-1">Date</label>
+        <select id="slotDateSelect" class="form-select cocoa-picker-select">
+          <option value="Today" selected>Today</option>
+          <option value="Tomorrow">Tomorrow</option>
+          <option value="This Weekend">This Weekend</option>
+        </select>
+      </div>
 
-                            <!-- Replace the action URL below with your Google Form formResponse URL -->
-                            <form id="bookingForm" action="https://docs.google.com/forms/d/e/TO_REPLACE_FORM_ID/formResponse" method="post">
-                                <div class="form-group">
-                                    <label for="customerName">Full Name</label>
-                                    <input type="text" id="customerName" name="entry.100001" required minlength="2" maxlength="80">
-                                </div>
+      <div class="col-md-4">
+        <label for="slotGuestSelect" class="form-label small text-muted mb-1">Guests</label>
+        <select id="slotGuestSelect" class="form-select cocoa-picker-select">
+          <option value="1 guest" selected>1 guest</option>
+          <option value="2 guests">2 guests</option>
+          <option value="3 guests">3 guests</option>
+          <option value="4 guests">4 guests</option>
+          <option value="5 guests">5 guests</option>
+          <option value="6+ guests">6+ guests</option>
+        </select>
+      </div>
 
-                                <div class="form-group">
-                                    <label for="customerEmail">Email Address</label>
-                                    <input type="email" id="customerEmail" name="entry.100002" required maxlength="100">
-                                </div>
+      <div class="col-md-4">
+        <label for="slotSessionSelect" class="form-label small text-muted mb-1">Session</label>
+        <select id="slotSessionSelect" class="form-select cocoa-picker-select">
+          <option value="all" selected>All Sessions (10:00 AM – 10:30 PM)</option>
+          <option value="Morning">Morning (10:00 AM – 11:45 AM)</option>
+          <option value="Lunch">Lunch (12:00 PM – 3:45 PM)</option>
+          <option value="Evening">Evening (4:00 PM – 6:45 PM)</option>
+          <option value="Night">Night (7:00 PM – 10:30 PM)</option>
+        </select>
+      </div>
+    </div>
 
-                                <div class="form-group">
-                                    <label for="customerPhone">Phone or WhatsApp Number</label>
-                                    <input type="text" id="customerPhone" name="entry.100003" required minlength="10" maxlength="15">
-                                </div>
+    <!-- Select Slot Header & Grid -->
+    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom cocoa-divider">
+      <h2 class="h5 mb-0">Select slot</h2>
+      <span id="selectedSlotBadge" class="cocoa-tag">No slot selected yet</span>
+    </div>
 
-                                <div class="form-group">
-                                    <label for="guestCount">Number of Guests</label>
-                                    <input type="number" id="guestCount" name="entry.100004" required value="2">
-                                </div>
+    <div id="slotGrid" class="row row-cols-2 row-cols-sm-3 row-cols-md-5 g-3 mb-5">
+      <!-- Morning Slots (10:00 AM - 11:45 AM) -->
+      <div class="col slot-item" data-session="Morning"><button type="button" class="cocoa-slot-card w-100" data-time="10:00 AM"><span class="cocoa-slot-time">10:00 AM</span><span class="cocoa-slot-sub">Morning slot</span></button></div>
+      <div class="col slot-item" data-session="Morning"><button type="button" class="cocoa-slot-card w-100" data-time="10:15 AM"><span class="cocoa-slot-time">10:15 AM</span><span class="cocoa-slot-sub">Morning slot</span></button></div>
+      <div class="col slot-item" data-session="Morning"><button type="button" class="cocoa-slot-card w-100" data-time="10:30 AM"><span class="cocoa-slot-time">10:30 AM</span><span class="cocoa-slot-sub">Morning slot</span></button></div>
+      <div class="col slot-item" data-session="Morning"><button type="button" class="cocoa-slot-card w-100" data-time="10:45 AM"><span class="cocoa-slot-time">10:45 AM</span><span class="cocoa-slot-sub">Morning slot</span></button></div>
+      <div class="col slot-item" data-session="Morning"><button type="button" class="cocoa-slot-card w-100" data-time="11:00 AM"><span class="cocoa-slot-time">11:00 AM</span><span class="cocoa-slot-sub">Morning slot</span></button></div>
+      <div class="col slot-item" data-session="Morning"><button type="button" class="cocoa-slot-card w-100" data-time="11:15 AM"><span class="cocoa-slot-time">11:15 AM</span><span class="cocoa-slot-sub">Morning slot</span></button></div>
+      <div class="col slot-item" data-session="Morning"><button type="button" class="cocoa-slot-card w-100" data-time="11:30 AM"><span class="cocoa-slot-time">11:30 AM</span><span class="cocoa-slot-sub">Morning slot</span></button></div>
+      <div class="col slot-item" data-session="Morning"><button type="button" class="cocoa-slot-card w-100" data-time="11:45 AM"><span class="cocoa-slot-time">11:45 AM</span><span class="cocoa-slot-sub">Morning slot</span></button></div>
 
-                                <div class="form-group">
-                                    <p class="field-label">Request Type</p>
-                                    <label class="inline-choice">
-                                        <input type="radio" name="entry.100005" value="Table Booking" checked>
-                                        Table Booking
-                                    </label>
-                                    <label class="inline-choice">
-                                        <input type="radio" name="entry.100005" value="Order Inquiry">
-                                        Order Inquiry
-                                    </label>
-                                </div>
+      <!-- Lunch Slots (12:00 PM - 3:45 PM) -->
+      <div class="col slot-item" data-session="Lunch"><button type="button" class="cocoa-slot-card w-100" data-time="12:00 PM"><span class="cocoa-slot-time">12:00 PM</span><span class="cocoa-slot-sub">Lunch slot</span></button></div>
+      <div class="col slot-item" data-session="Lunch"><button type="button" class="cocoa-slot-card w-100" data-time="12:15 PM"><span class="cocoa-slot-time">12:15 PM</span><span class="cocoa-slot-sub">Lunch slot</span></button></div>
+      <div class="col slot-item" data-session="Lunch"><button type="button" class="cocoa-slot-card w-100" data-time="12:30 PM"><span class="cocoa-slot-time">12:30 PM</span><span class="cocoa-slot-sub">Lunch slot</span></button></div>
+      <div class="col slot-item" data-session="Lunch"><button type="button" class="cocoa-slot-card w-100" data-time="12:45 PM"><span class="cocoa-slot-time">12:45 PM</span><span class="cocoa-slot-sub">Lunch slot</span></button></div>
+      <div class="col slot-item" data-session="Lunch"><button type="button" class="cocoa-slot-card w-100" data-time="1:00 PM"><span class="cocoa-slot-time">1:00 PM</span><span class="cocoa-slot-sub">Lunch slot</span></button></div>
+      <div class="col slot-item" data-session="Lunch"><button type="button" class="cocoa-slot-card w-100" data-time="1:15 PM"><span class="cocoa-slot-time">1:15 PM</span><span class="cocoa-slot-sub">Lunch slot</span></button></div>
+      <div class="col slot-item" data-session="Lunch"><button type="button" class="cocoa-slot-card w-100" data-time="1:30 PM"><span class="cocoa-slot-time">1:30 PM</span><span class="cocoa-slot-sub">Lunch slot</span></button></div>
+      <div class="col slot-item" data-session="Lunch"><button type="button" class="cocoa-slot-card w-100" data-time="1:45 PM"><span class="cocoa-slot-time">1:45 PM</span><span class="cocoa-slot-sub">Lunch slot</span></button></div>
+      <div class="col slot-item" data-session="Lunch"><button type="button" class="cocoa-slot-card w-100" data-time="2:00 PM"><span class="cocoa-slot-time">2:00 PM</span><span class="cocoa-slot-sub">Lunch slot</span></button></div>
+      <div class="col slot-item" data-session="Lunch"><button type="button" class="cocoa-slot-card w-100" data-time="2:15 PM"><span class="cocoa-slot-time">2:15 PM</span><span class="cocoa-slot-sub">Lunch slot</span></button></div>
+      <div class="col slot-item" data-session="Lunch"><button type="button" class="cocoa-slot-card w-100" data-time="2:30 PM"><span class="cocoa-slot-time">2:30 PM</span><span class="cocoa-slot-sub">Lunch slot</span></button></div>
+      <div class="col slot-item" data-session="Lunch"><button type="button" class="cocoa-slot-card w-100" data-time="2:45 PM"><span class="cocoa-slot-time">2:45 PM</span><span class="cocoa-slot-sub">Lunch slot</span></button></div>
+      <div class="col slot-item" data-session="Lunch"><button type="button" class="cocoa-slot-card w-100" data-time="3:00 PM"><span class="cocoa-slot-time">3:00 PM</span><span class="cocoa-slot-sub">Lunch slot</span></button></div>
+      <div class="col slot-item" data-session="Lunch"><button type="button" class="cocoa-slot-card w-100" data-time="3:15 PM"><span class="cocoa-slot-time">3:15 PM</span><span class="cocoa-slot-sub">Lunch slot</span></button></div>
+      <div class="col slot-item" data-session="Lunch"><button type="button" class="cocoa-slot-card w-100" data-time="3:30 PM"><span class="cocoa-slot-time">3:30 PM</span><span class="cocoa-slot-sub">Lunch slot</span></button></div>
+      <div class="col slot-item" data-session="Lunch"><button type="button" class="cocoa-slot-card w-100" data-time="3:45 PM"><span class="cocoa-slot-time">3:45 PM</span><span class="cocoa-slot-sub">Lunch slot</span></button></div>
 
-                                <div class="form-group">
-                                    <label for="visitNotes">Preferred Time or Order Details</label>
-                                    <input type="text" id="visitNotes" name="entry.100006" required minlength="3" maxlength="200">
-                                </div>
+      <!-- Evening Slots (4:00 PM - 6:45 PM) -->
+      <div class="col slot-item" data-session="Evening"><button type="button" class="cocoa-slot-card w-100" data-time="4:00 PM"><span class="cocoa-slot-time">4:00 PM</span><span class="cocoa-slot-sub">Evening slot</span></button></div>
+      <div class="col slot-item" data-session="Evening"><button type="button" class="cocoa-slot-card w-100" data-time="4:15 PM"><span class="cocoa-slot-time">4:15 PM</span><span class="cocoa-slot-sub">Evening slot</span></button></div>
+      <div class="col slot-item" data-session="Evening"><button type="button" class="cocoa-slot-card w-100" data-time="4:30 PM"><span class="cocoa-slot-time">4:30 PM</span><span class="cocoa-slot-sub">Evening slot</span></button></div>
+      <div class="col slot-item" data-session="Evening"><button type="button" class="cocoa-slot-card w-100" data-time="4:45 PM"><span class="cocoa-slot-time">4:45 PM</span><span class="cocoa-slot-sub">Evening slot</span></button></div>
+      <div class="col slot-item" data-session="Evening"><button type="button" class="cocoa-slot-card w-100" data-time="5:00 PM"><span class="cocoa-slot-time">5:00 PM</span><span class="cocoa-slot-sub">Evening slot</span></button></div>
+      <div class="col slot-item" data-session="Evening"><button type="button" class="cocoa-slot-card w-100" data-time="5:15 PM"><span class="cocoa-slot-time">5:15 PM</span><span class="cocoa-slot-sub">Evening slot</span></button></div>
+      <div class="col slot-item" data-session="Evening"><button type="button" class="cocoa-slot-card w-100" data-time="5:30 PM"><span class="cocoa-slot-time">5:30 PM</span><span class="cocoa-slot-sub">Evening slot</span></button></div>
+      <div class="col slot-item" data-session="Evening"><button type="button" class="cocoa-slot-card w-100" data-time="5:45 PM"><span class="cocoa-slot-time">5:45 PM</span><span class="cocoa-slot-sub">Evening slot</span></button></div>
+      <div class="col slot-item" data-session="Evening"><button type="button" class="cocoa-slot-card w-100" data-time="6:00 PM"><span class="cocoa-slot-time">6:00 PM</span><span class="cocoa-slot-sub">Evening slot</span></button></div>
+      <div class="col slot-item" data-session="Evening"><button type="button" class="cocoa-slot-card w-100" data-time="6:15 PM"><span class="cocoa-slot-time">6:15 PM</span><span class="cocoa-slot-sub">Evening slot</span></button></div>
+      <div class="col slot-item" data-session="Evening"><button type="button" class="cocoa-slot-card w-100" data-time="6:30 PM"><span class="cocoa-slot-time">6:30 PM</span><span class="cocoa-slot-sub">Evening slot</span></button></div>
+      <div class="col slot-item" data-session="Evening"><button type="button" class="cocoa-slot-card w-100" data-time="6:45 PM"><span class="cocoa-slot-time">6:45 PM</span><span class="cocoa-slot-sub">Evening slot</span></button></div>
 
-                                <div class="form-group">
-                                    <label class="inline-choice">
-                                        <input type="checkbox" id="confirmCheck" name="confirmCheck" value="yes" required>
-                                        I confirm my booking or inquiry details are accurate.
-                                    </label>
-                                </div>
+      <!-- Night Slots (7:00 PM - 10:30 PM) -->
+      <div class="col slot-item" data-session="Night"><button type="button" class="cocoa-slot-card w-100" data-time="7:00 PM"><span class="cocoa-slot-time">7:00 PM</span><span class="cocoa-slot-sub">Night slot</span></button></div>
+      <div class="col slot-item" data-session="Night"><button type="button" class="cocoa-slot-card w-100" data-time="7:15 PM"><span class="cocoa-slot-time">7:15 PM</span><span class="cocoa-slot-sub">Night slot</span></button></div>
+      <div class="col slot-item" data-session="Night"><button type="button" class="cocoa-slot-card w-100" data-time="7:30 PM"><span class="cocoa-slot-time">7:30 PM</span><span class="cocoa-slot-sub">Night slot</span></button></div>
+      <div class="col slot-item" data-session="Night"><button type="button" class="cocoa-slot-card w-100" data-time="7:45 PM"><span class="cocoa-slot-time">7:45 PM</span><span class="cocoa-slot-sub">Night slot</span></button></div>
+      <div class="col slot-item" data-session="Night"><button type="button" class="cocoa-slot-card w-100" data-time="8:00 PM"><span class="cocoa-slot-time">8:00 PM</span><span class="cocoa-slot-sub">Night slot</span></button></div>
+      <div class="col slot-item" data-session="Night"><button type="button" class="cocoa-slot-card w-100" data-time="8:15 PM"><span class="cocoa-slot-time">8:15 PM</span><span class="cocoa-slot-sub">Night slot</span></button></div>
+      <div class="col slot-item" data-session="Night"><button type="button" class="cocoa-slot-card w-100" data-time="8:30 PM"><span class="cocoa-slot-time">8:30 PM</span><span class="cocoa-slot-sub">Night slot</span></button></div>
+      <div class="col slot-item" data-session="Night"><button type="button" class="cocoa-slot-card w-100" data-time="8:45 PM"><span class="cocoa-slot-time">8:45 PM</span><span class="cocoa-slot-sub">Night slot</span></button></div>
+      <div class="col slot-item" data-session="Night"><button type="button" class="cocoa-slot-card w-100" data-time="9:00 PM"><span class="cocoa-slot-time">9:00 PM</span><span class="cocoa-slot-sub">Night slot</span></button></div>
+      <div class="col slot-item" data-session="Night"><button type="button" class="cocoa-slot-card w-100" data-time="9:15 PM"><span class="cocoa-slot-time">9:15 PM</span><span class="cocoa-slot-sub">Night slot</span></button></div>
+      <div class="col slot-item" data-session="Night"><button type="button" class="cocoa-slot-card w-100" data-time="9:30 PM"><span class="cocoa-slot-time">9:30 PM</span><span class="cocoa-slot-sub">Night slot</span></button></div>
+      <div class="col slot-item" data-session="Night"><button type="button" class="cocoa-slot-card w-100" data-time="9:45 PM"><span class="cocoa-slot-time">9:45 PM</span><span class="cocoa-slot-sub">Night slot</span></button></div>
+      <div class="col slot-item" data-session="Night"><button type="button" class="cocoa-slot-card w-100" data-time="10:00 PM"><span class="cocoa-slot-time">10:00 PM</span><span class="cocoa-slot-sub">Night slot</span></button></div>
+      <div class="col slot-item" data-session="Night"><button type="button" class="cocoa-slot-card w-100" data-time="10:15 PM"><span class="cocoa-slot-time">10:15 PM</span><span class="cocoa-slot-sub">Night slot</span></button></div>
+      <div class="col slot-item" data-session="Night"><button type="button" class="cocoa-slot-card w-100" data-time="10:30 PM"><span class="cocoa-slot-time">10:30 PM</span><span class="cocoa-slot-sub">Night slot</span></button></div>
+    </div>
 
-                                <p id="formMessage" class="form-message"></p>
-                                <button type="submit" class="cta-primary">Book Now</button>
-                            </form>
-                        </div>
-                    </div>
+    <!-- Guest Confirmation Form (Google Form ready) -->
+    <div class="cocoa-booking-card p-4 p-md-5">
+      <h3 class="h5 mb-3">Confirm Table Request</h3>
+      <form id="bookingForm" action="https://docs.google.com/forms/d/e/TO_REPLACE_FORM_ID/formResponse" method="post" target="hidden_iframe">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label for="guestName" class="form-label small">Your Name</label>
+            <input type="text" class="form-control cocoa-input" id="guestName" name="entry.100001" placeholder="e.g., Aarav Sharma" required>
+          </div>
+          <div class="col-md-4">
+            <label for="guestPhone" class="form-label small">Phone / WhatsApp</label>
+            <input type="tel" class="form-control cocoa-input" id="guestPhone" name="entry.100002" placeholder="+91 98XXX XXXXX" required>
+          </div>
+          <div class="col-md-4">
+            <label for="selectedSlotSummary" class="form-label small">Selected Slot</label>
+            <input type="text" class="form-control cocoa-input" id="selectedSlotSummary" name="entry.100003" placeholder="Tap a time card above" readonly required>
+          </div>
+          <div class="col-12 d-flex flex-wrap gap-2 pt-2">
+            <button type="submit" class="btn rounded-pill px-4 py-2 cocoa-submit-btn">Confirm Table Request</button>
+            <a href="https://wa.me/910000000000" target="_blank" rel="noopener noreferrer" class="btn rounded-pill px-4 py-2 cocoa-outline-btn">WhatsApp Booking</a>
+          </div>
+        </div>
+      </form>
+      <div id="bookingStatus" class="alert mt-3 mb-0 d-none cocoa-alert" role="status">
+        Shukriya! Aapki table request submit ho gayi hai.
+      </div>
+      <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+    </div>
+  </div>
+</section>
 
-                    <div class="col-12 col-lg-5">
-                        <div class="cafe-card">
-                            <h2>Direct Contact</h2>
-                            <p><strong>Cafe Name:</strong> Cocoa Cafe</p>
-                            <p><strong>Address:</strong> [Shop 4, Krishna Kutir, Near Old Viva College, Virar, Mumbai]</p>
-                            <p><strong>Opening Hours:</strong> [8AM to 9PM]</p>
-                            <p><strong>Phone:</strong> [+918007890850]</p>
-                            <p><strong>Email:</strong> [cocoa_cafe@gmail.com]</p>
+<script>
+  (function () {
+    const dateSelect = document.getElementById('slotDateSelect');
+    const guestSelect = document.getElementById('slotGuestSelect');
+    const sessionSelect = document.getElementById('slotSessionSelect');
+    const slotItems = document.querySelectorAll('#slotGrid .slot-item');
+    const slotCards = document.querySelectorAll('#slotGrid .cocoa-slot-card');
+    const badge = document.getElementById('selectedSlotBadge');
+    const summaryInput = document.getElementById('selectedSlotSummary');
+    const form = document.getElementById('bookingForm');
+    const statusBox = document.getElementById('bookingStatus');
 
-                            <div class="cta-group">
-                                <a href="tel:++918007890850" class="cta-primary">Call Us</a>
-                                <a href="https://wa.me/+918007890850" class="cta-secondary">WhatsApp</a>
-                            </div>
+    let chosenTime = '';
 
-                            <div class="map-link-box">
-                                <a href="https://maps.google.com/?q=Virar+West+Cocoa+Cafe" class="text-action-link">Open Location on Google Maps</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+    function refreshSummary() {
+      const d = dateSelect ? dateSelect.value : 'Today';
+      const g = guestSelect ? guestSelect.value : '1 guest';
+      if (chosenTime) {
+        const text = `${d} · ${g} · ${chosenTime}`;
+        if (badge) badge.textContent = text;
+        if (summaryInput) summaryInput.value = text;
+      } else if (badge) {
+        badge.textContent = `${d} · ${g} · Tap a slot`;
+      }
+    }
+
+    if (sessionSelect) {
+      sessionSelect.addEventListener('change', () => {
+        const val = sessionSelect.value;
+        slotItems.forEach((item) => {
+          const itemSession = item.getAttribute('data-session');
+          item.style.display = (val === 'all' || itemSession === val) ? '' : 'none';
+        });
+      });
+    }
+
+    slotCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        slotCards.forEach((c) => c.classList.remove('active'));
+        card.classList.add('active');
+        chosenTime = card.getAttribute('data-time') || '';
+        refreshSummary();
+      });
+    });
+
+    if (dateSelect) dateSelect.addEventListener('change', refreshSummary);
+    if (guestSelect) guestSelect.addEventListener('change', refreshSummary);
+
+    if (form && statusBox) {
+      form.addEventListener('submit', () => {
+        statusBox.classList.remove('d-none');
+      });
+    }
+
+    refreshSummary();
+  })();
+</script>                
     </main>
 
     <footer class="site-footer">
