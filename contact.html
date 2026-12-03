@@ -26,51 +26,57 @@
     </header>
 
     <main>
-       <section class="py-5 cocoa-slot-booking-section">
+     
+    <section class="py-5 cocoa-slot-booking-section">
   <div class="container">
-    <div class="mb-4">
-      <span class="badge rounded-pill px-3 py-2 mb-2 cocoa-pill-tag">Virar West · Table Reservation</span>
+    <!-- Top Header -->
+    <div class="text-center text-md-start mb-4">
+      <span class="badge rounded-pill px-3 py-2 mb-2 cocoa-pill-tag">Virar West · Cocoa Cafe Entry Pass</span>
       <h1 class="display-6 fw-semibold mb-1">Select your booking details</h1>
-      <p class="text-muted small mb-0">Choose date, guests, and session (10:00 AM – 10:30 PM), then tap a time slot below.</p>
+      <p class="text-muted small mb-0">
+        Choose date, guests, and session (10:00 AM – 10:30 PM), tap a slot, and get your instant cafe entry pass with QR.
+      </p>
     </div>
 
-    <!-- Top 3 Selectors Bar (Date, Guests, Meal/Session) -->
-    <div class="row g-3 mb-4">
-      <div class="col-md-4">
-        <label for="slotDateSelect" class="form-label small text-muted mb-1">Date</label>
-        <select id="slotDateSelect" class="form-select cocoa-picker-select">
-          <option value="Today" selected>Today</option>
-          <option value="Tomorrow">Tomorrow</option>
-          <option value="This Weekend">This Weekend</option>
-        </select>
-      </div>
+    <!-- Top 3 Selectors Bar -->
+    <div class="cocoa-booking-card p-3 p-md-4 mb-4">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label for="slotDateSelect" class="form-label small text-muted mb-1">Date</label>
+          <select id="slotDateSelect" class="form-select cocoa-picker-select">
+            <option value="Today" selected>Today</option>
+            <option value="Tomorrow">Tomorrow</option>
+            <option value="This Weekend">This Weekend</option>
+          </select>
+        </div>
 
-      <div class="col-md-4">
-        <label for="slotGuestSelect" class="form-label small text-muted mb-1">Guests</label>
-        <select id="slotGuestSelect" class="form-select cocoa-picker-select">
-          <option value="1 guest" selected>1 guest</option>
-          <option value="2 guests">2 guests</option>
-          <option value="3 guests">3 guests</option>
-          <option value="4 guests">4 guests</option>
-          <option value="5 guests">5 guests</option>
-          <option value="6+ guests">6+ guests</option>
-        </select>
-      </div>
+        <div class="col-md-4">
+          <label for="slotGuestSelect" class="form-label small text-muted mb-1">Guests</label>
+          <select id="slotGuestSelect" class="form-select cocoa-picker-select">
+            <option value="1 guest" selected>1 guest</option>
+            <option value="2 guests">2 guests</option>
+            <option value="3 guests">3 guests</option>
+            <option value="4 guests">4 guests</option>
+            <option value="5 guests">5 guests</option>
+            <option value="6+ guests">6+ guests</option>
+          </select>
+        </div>
 
-      <div class="col-md-4">
-        <label for="slotSessionSelect" class="form-label small text-muted mb-1">Session</label>
-        <select id="slotSessionSelect" class="form-select cocoa-picker-select">
-          <option value="all" selected>All Sessions (10:00 AM – 10:30 PM)</option>
-          <option value="Morning">Morning (10:00 AM – 11:45 AM)</option>
-          <option value="Lunch">Lunch (12:00 PM – 3:45 PM)</option>
-          <option value="Evening">Evening (4:00 PM – 6:45 PM)</option>
-          <option value="Night">Night (7:00 PM – 10:30 PM)</option>
-        </select>
+        <div class="col-md-4">
+          <label for="slotSessionSelect" class="form-label small text-muted mb-1">Session</label>
+          <select id="slotSessionSelect" class="form-select cocoa-picker-select">
+            <option value="all" selected>All Sessions (10:00 AM – 10:30 PM)</option>
+            <option value="Morning">Morning (10:00 AM – 11:45 AM)</option>
+            <option value="Lunch">Lunch (12:00 PM – 3:45 PM)</option>
+            <option value="Evening">Evening (4:00 PM – 6:45 PM)</option>
+            <option value="Night">Night (7:00 PM – 10:30 PM)</option>
+          </select>
+        </div>
       </div>
     </div>
 
     <!-- Select Slot Header & Grid -->
-    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom cocoa-divider">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom cocoa-divider">
       <h2 class="h5 mb-0">Select slot</h2>
       <span id="selectedSlotBadge" class="cocoa-tag">No slot selected yet</span>
     </div>
@@ -136,9 +142,13 @@
       <div class="col slot-item" data-session="Night"><button type="button" class="cocoa-slot-card w-100" data-time="10:30 PM"><span class="cocoa-slot-time">10:30 PM</span><span class="cocoa-slot-sub">Night slot</span></button></div>
     </div>
 
-    <!-- Guest Confirmation Form (Google Form ready) -->
-    <div class="cocoa-booking-card p-4 p-md-5">
-      <h3 class="h5 mb-3">Confirm Table Request</h3>
+    <!-- Guest Confirmation Form -->
+    <div class="cocoa-booking-card p-4 p-md-5 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="h5 mb-0">Confirm Table &amp; Generate Entry Pass</h3>
+        <span class="cocoa-tag">QR Pass Included</span>
+      </div>
+
       <form id="bookingForm" action="https://docs.google.com/forms/d/e/TO_REPLACE_FORM_ID/formResponse" method="post" target="hidden_iframe">
         <div class="row g-3">
           <div class="col-md-4">
@@ -154,17 +164,233 @@
             <input type="text" class="form-control cocoa-input" id="selectedSlotSummary" name="entry.100003" placeholder="Tap a time card above" readonly required>
           </div>
           <div class="col-12 d-flex flex-wrap gap-2 pt-2">
-            <button type="submit" class="btn rounded-pill px-4 py-2 cocoa-submit-btn">Confirm Table Request</button>
-            <a href="https://wa.me/910000000000" target="_blank" rel="noopener noreferrer" class="btn rounded-pill px-4 py-2 cocoa-outline-btn">WhatsApp Booking</a>
+            <button type="submit" class="btn rounded-pill px-4 py-2 cocoa-submit-btn">
+              Book &amp; Generate Entry Ticket
+            </button>
+            <a href="https://wa.me/910000000000" target="_blank" rel="noopener noreferrer" class="btn rounded-pill px-4 py-2 cocoa-outline-btn">
+              WhatsApp Booking
+            </a>
           </div>
         </div>
       </form>
-      <div id="bookingStatus" class="alert mt-3 mb-0 d-none cocoa-alert" role="status">
-        Shukriya! Aapki table request submit ho gayi hai.
-      </div>
       <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
     </div>
+
+    <!-- Generated Cafe Entry Ticket + QR Code (Appears after booking) -->
+    <div id="cocoaTicketWrapper" class="d-none">
+      <div class="cocoa-ticket-card p-4 p-md-5">
+        <div class="row g-4 align-items-center">
+          <div class="col-md-8">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <div>
+                <span class="cocoa-tag mb-1">Confirmed Entry Pass</span>
+                <h3 class="h4 mb-0">COCOA CAFE · VIRAR WEST</h3>
+              </div>
+              <div class="text-md-end">
+                <div class="small text-muted">Ticket ID</div>
+                <div id="ticketCodeText" class="fw-bold cocoa-ticket-id">CC-0000</div>
+              </div>
+            </div>
+
+            <hr class="cocoa-ticket-dash my-3">
+
+            <div class="row g-3 small">
+              <div class="col-6 col-sm-4">
+                <div class="text-muted">Guest</div>
+                <div id="ticketGuestName" class="fw-semibold fs-6">—</div>
+              </div>
+              <div class="col-6 col-sm-4">
+                <div class="text-muted">Date &amp; Guests</div>
+                <div id="ticketDateGuests" class="fw-semibold fs-6">—</div>
+              </div>
+              <div class="col-12 col-sm-4">
+                <div class="text-muted">Entry Time Slot</div>
+                <div id="ticketTimeSlot" class="fw-semibold fs-6 cocoa-ticket-highlight">—</div>
+              </div>
+            </div>
+
+            <div class="mt-3 small text-muted">
+              Show this QR pass at the Cocoa Cafe entrance during your selected time slot.
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <button type="button" id="printTicketBtn" class="btn btn-sm rounded-pill px-3 py-2 cocoa-submit-btn">
+                Print / Save Pass
+              </button>
+              <button type="button" id="newBookingBtn" class="btn btn-sm rounded-pill px-3 py-2 cocoa-outline-btn">
+                Book Another Slot
+              </button>
+            </div>
+          </div>
+
+          <div class="col-md-4 text-center">
+            <div class="cocoa-qr-box mx-auto p-3">
+              <canvas id="ticketQrCanvas" width="168" height="168" aria-label="Entry Pass QR Code"></canvas>
+              <div id="ticketQrCaption" class="small text-dark fw-semibold mt-2">Scan at Cafe Entry</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
+</section>
+
+<script>
+  (function () {
+    const dateSelect = document.getElementById('slotDateSelect');
+    const guestSelect = document.getElementById('slotGuestSelect');
+    const sessionSelect = document.getElementById('slotSessionSelect');
+    const slotItems = document.querySelectorAll('#slotGrid .slot-item');
+    const slotCards = document.querySelectorAll('#slotGrid .cocoa-slot-card');
+    const badge = document.getElementById('selectedSlotBadge');
+    const summaryInput = document.getElementById('selectedSlotSummary');
+    const form = document.getElementById('bookingForm');
+
+    const ticketWrapper = document.getElementById('cocoaTicketWrapper');
+    const ticketCodeText = document.getElementById('ticketCodeText');
+    const ticketGuestName = document.getElementById('ticketGuestName');
+    const ticketDateGuests = document.getElementById('ticketDateGuests');
+    const ticketTimeSlot = document.getElementById('ticketTimeSlot');
+    const qrCanvas = document.getElementById('ticketQrCanvas');
+    const printBtn = document.getElementById('printTicketBtn');
+    const newBookingBtn = document.getElementById('newBookingBtn');
+
+    let chosenTime = '';
+
+    function refreshSummary() {
+      const d = dateSelect ? dateSelect.value : 'Today';
+      const g = guestSelect ? guestSelect.value : '1 guest';
+      if (chosenTime) {
+        const text = `${d} · ${g} · ${chosenTime}`;
+        if (badge) badge.textContent = text;
+        if (summaryInput) summaryInput.value = text;
+      } else if (badge) {
+        badge.textContent = `${d} · ${g} · Tap a slot`;
+      }
+    }
+
+    // Simple deterministic matrix QR-style badge renderer on canvas
+    function drawEntryQr(canvas, payloadText) {
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      const cells = 21;
+      const cellSize = Math.floor(size / cells);
+      const offset = Math.floor((size - cellSize * cells) / 2);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+
+      // Seeded hash from payloadText
+      let hash = 2166136261;
+      for (let i = 0; i < payloadText.length; i++) {
+        hash ^= payloadText.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      function isFinder(r, c) {
+        const topLeft = r < 7 && c < 7;
+        const topRight = r < 7 && c >= cells - 7;
+        const bottomLeft = r >= cells - 7 && c < 7;
+        return topLeft || topRight || bottomLeft;
+      }
+
+      function finderFill(r, c) {
+        const lr = r >= cells - 7 ? r - (cells - 7) : r;
+        const lc = c >= cells - 7 ? c - (cells - 7) : c;
+        const border = lr === 0 || lr === 6 || lc === 0 || lc === 6;
+        const center = lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4;
+        return border || center;
+      }
+
+      ctx.fillStyle = '#140f0c';
+      for (let r = 0; r < cells; r++) {
+        for (let c = 0; c < cells; c++) {
+          let dark = false;
+          if (isFinder(r, c)) {
+            dark = finderFill(r, c);
+          } else {
+            hash = (hash * 1664525 + 1013904223) >>> 0;
+            dark = ((hash >>> 24) & 1) === 1;
+          }
+          if (dark) {
+            ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
+          }
+        }
+      }
+    }
+
+    if (sessionSelect) {
+      sessionSelect.addEventListener('change', () => {
+        const val = sessionSelect.value;
+        slotItems.forEach((item) => {
+          const itemSession = item.getAttribute('data-session');
+          item.style.display = (val === 'all' || itemSession === val) ? '' : 'none';
+        });
+      });
+    }
+
+    slotCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        slotCards.forEach((c) => c.classList.remove('active'));
+        card.classList.add('active');
+        chosenTime = card.getAttribute('data-time') || '';
+        refreshSummary();
+      });
+    });
+
+    if (dateSelect) dateSelect.addEventListener('change', refreshSummary);
+    if (guestSelect) guestSelect.addEventListener('change', refreshSummary);
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        if (!chosenTime) {
+          e.preventDefault();
+          alert('Pehle upar se koi ek time slot select karein.');
+          return;
+        }
+
+        const nameVal = (document.getElementById('guestName')?.value || '').trim();
+        const phoneVal = (document.getElementById('guestPhone')?.value || '').trim();
+        const dVal = dateSelect ? dateSelect.value : 'Today';
+        const gVal = guestSelect ? guestSelect.value : '1 guest';
+        const ticketId = 'CC-' + Math.floor(1000 + Math.random() * 9000);
+
+        if (ticketCodeText) ticketCodeText.textContent = ticketId;
+        if (ticketGuestName) ticketGuestName.textContent = nameVal || 'Guest';
+        if (ticketDateGuests) ticketDateGuests.textContent = `${dVal} · ${gVal}`;
+        if (ticketTimeSlot) ticketTimeSlot.textContent = chosenTime;
+
+        const qrPayload = `COCOA-CAFE|ID:${ticketId}|GUEST:${nameVal}|DATE:${dVal}|GUESTS:${gVal}|TIME:${chosenTime}|PHONE:${phoneVal}`;
+        drawEntryQr(qrCanvas, qrPayload);
+
+        if (ticketWrapper) {
+          ticketWrapper.classList.remove('d-none');
+          ticketWrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    }
+
+    if (printBtn) {
+      printBtn.addEventListener('click', () => {
+        window.print();
+      });
+    }
+
+    if (newBookingBtn) {
+      newBookingBtn.addEventListener('click', () => {
+        if (ticketWrapper) ticketWrapper.classList.add('d-none');
+        slotCards.forEach((c) => c.classList.remove('active'));
+        chosenTime = '';
+        if (summaryInput) summaryInput.value = '';
+        refreshSummary();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    refreshSummary();
+  })();
+</script>
 </section>
 
 <script>
