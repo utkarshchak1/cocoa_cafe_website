@@ -26,7 +26,7 @@
     </header>
 
     <main>
-     <section class="py-5 cocoa-lounge-booking">
+<section class="py-5 cocoa-lounge-booking">
   <div class="container">
     <!-- Hero Header -->
     <div class="text-center mb-5">
@@ -38,7 +38,7 @@
     </div>
 
     <div class="row g-4 align-items-start">
-      <!-- LEFT COLUMN: Selectors + Sleek 1-Hour Slot Grid -->
+      <!-- LEFT COLUMN: Selectors + Type 1 Pill Capsule Slot Grid -->
       <div class="col-lg-7">
         <div class="cocoa-glass-panel p-4">
           <!-- Step 1: Date & Guests -->
@@ -73,7 +73,7 @@
           <!-- Step 2: Session Filter Pills -->
           <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pt-2 border-top cocoa-divider">
             <span class="cocoa-step-label">STEP 2 · CHOOSE 1-HR SLOT</span>
-            <span id="selectedSlotBadge" class="cocoa-tag">Tap a time below</span>
+            <span id="selectedSlotBadge" class="cocoa-tag">Tap a pill below</span>
           </div>
 
           <div class="d-flex flex-wrap gap-2 mb-4" id="sessionPillBar">
@@ -83,65 +83,65 @@
             <button type="button" class="btn btn-sm rounded-pill px-3 cocoa-session-pill" data-session="all">All Slots (2–10 PM)</button>
           </div>
 
-          <!-- 1-Hour Gap Slots Grid (2:00 PM to 10:00 PM) -->
-          <div id="slotGrid" class="row row-cols-2 row-cols-sm-3 g-3">
+          <!-- Type 1 Capsule Time Slots (2:00 PM to 10:00 PM) -->
+          <div id="slotGrid" class="d-flex flex-wrap gap-2">
             <!-- Lunch -->
-            <div class="col slot-item" data-session="Lunch">
-              <button type="button" class="cocoa-time-pill w-100" data-time="2:00 PM">
+            <div class="slot-item" data-session="Lunch">
+              <button type="button" class="cocoa-time-pill" data-time="2:00 PM">
                 <span class="cocoa-time-main">2:00 PM</span>
-                <span class="cocoa-time-meta">Lunch · 1 hr</span>
+                <span class="cocoa-time-meta">1 hr</span>
               </button>
             </div>
-            <div class="col slot-item" data-session="Lunch">
-              <button type="button" class="cocoa-time-pill w-100" data-time="3:00 PM">
+            <div class="slot-item" data-session="Lunch">
+              <button type="button" class="cocoa-time-pill" data-time="3:00 PM">
                 <span class="cocoa-time-main">3:00 PM</span>
-                <span class="cocoa-time-meta">Lunch · 1 hr</span>
+                <span class="cocoa-time-meta">1 hr</span>
               </button>
             </div>
 
             <!-- Evening -->
-            <div class="col slot-item" data-session="Evening">
-              <button type="button" class="cocoa-time-pill w-100" data-time="4:00 PM">
+            <div class="slot-item" data-session="Evening">
+              <button type="button" class="cocoa-time-pill" data-time="4:00 PM">
                 <span class="cocoa-time-main">4:00 PM</span>
-                <span class="cocoa-time-meta">Cocoa Hour</span>
+                <span class="cocoa-time-meta">1 hr</span>
               </button>
             </div>
-            <div class="col slot-item" data-session="Evening">
-              <button type="button" class="cocoa-time-pill w-100" data-time="5:00 PM">
+            <div class="slot-item" data-session="Evening">
+              <button type="button" class="cocoa-time-pill" data-time="5:00 PM">
                 <span class="cocoa-time-main">5:00 PM</span>
-                <span class="cocoa-time-meta">Popular · 1 hr</span>
+                <span class="cocoa-time-meta">Popular</span>
               </button>
             </div>
-            <div class="col slot-item" data-session="Evening">
-              <button type="button" class="cocoa-time-pill w-100" data-time="6:00 PM">
+            <div class="slot-item" data-session="Evening">
+              <button type="button" class="cocoa-time-pill" data-time="6:00 PM">
                 <span class="cocoa-time-main">6:00 PM</span>
-                <span class="cocoa-time-meta">Evening · 1 hr</span>
+                <span class="cocoa-time-meta">1 hr</span>
               </button>
             </div>
 
             <!-- Night -->
-            <div class="col slot-item" data-session="Night">
-              <button type="button" class="cocoa-time-pill w-100" data-time="7:00 PM">
+            <div class="slot-item" data-session="Night">
+              <button type="button" class="cocoa-time-pill" data-time="7:00 PM">
                 <span class="cocoa-time-main">7:00 PM</span>
-                <span class="cocoa-time-meta">Popular · 1 hr</span>
+                <span class="cocoa-time-meta">Popular</span>
               </button>
             </div>
-            <div class="col slot-item" data-session="Night">
-              <button type="button" class="cocoa-time-pill w-100" data-time="8:00 PM">
+            <div class="slot-item" data-session="Night">
+              <button type="button" class="cocoa-time-pill" data-time="8:00 PM">
                 <span class="cocoa-time-main">8:00 PM</span>
-                <span class="cocoa-time-meta">Prime · 1 hr</span>
+                <span class="cocoa-time-meta">Prime</span>
               </button>
             </div>
-            <div class="col slot-item" data-session="Night">
-              <button type="button" class="cocoa-time-pill w-100" data-time="9:00 PM">
+            <div class="slot-item" data-session="Night">
+              <button type="button" class="cocoa-time-pill" data-time="9:00 PM">
                 <span class="cocoa-time-main">9:00 PM</span>
-                <span class="cocoa-time-meta">Night · 1 hr</span>
+                <span class="cocoa-time-meta">1 hr</span>
               </button>
             </div>
-            <div class="col slot-item" data-session="Night">
-              <button type="button" class="cocoa-time-pill w-100" data-time="10:00 PM">
+            <div class="slot-item" data-session="Night">
+              <button type="button" class="cocoa-time-pill" data-time="10:00 PM">
                 <span class="cocoa-time-main">10:00 PM</span>
-                <span class="cocoa-time-meta">Last Slot · 1 hr</span>
+                <span class="cocoa-time-meta">Last</span>
               </button>
             </div>
           </div>
@@ -169,7 +169,7 @@
 
             <div class="mb-4">
               <label for="selectedSlotSummary" class="form-label small text-muted mb-1">Selected Reservation</label>
-              <input type="text" class="form-control cocoa-lounge-input fw-semibold" id="selectedSlotSummary" name="entry.100003" placeholder="Select a time slot on the left" readonly required>
+              <input type="text" class="form-control cocoa-lounge-input fw-semibold" id="selectedSlotSummary" name="entry.100003" placeholder="Select a time pill on the left" readonly required>
             </div>
 
             <div class="d-grid gap-2">
@@ -243,6 +243,193 @@
     </div>
   </div>
 </section>
+
+<script>
+  (function () {
+    // Replace with your 10-digit WhatsApp number with country code (e.g., 919876543210)
+    const CAFE_WHATSAPP_NUMBER = '910000000000';
+
+    const dateSelect = document.getElementById('slotDateSelect');
+    const guestSelect = document.getElementById('slotGuestSelect');
+    const sessionButtons = document.querySelectorAll('#sessionPillBar .cocoa-session-pill');
+    const slotItems = document.querySelectorAll('#slotGrid .slot-item');
+    const slotCards = document.querySelectorAll('#slotGrid .cocoa-time-pill');
+    const badge = document.getElementById('selectedSlotBadge');
+    const summaryInput = document.getElementById('selectedSlotSummary');
+    const form = document.getElementById('bookingForm');
+    const whatsappPassBtn = document.getElementById('whatsappPassBtn');
+    const ticketWhatsappShareBtn = document.getElementById('ticketWhatsappShareBtn');
+
+    const ticketWrapper = document.getElementById('cocoaTicketWrapper');
+    const ticketCodeText = document.getElementById('ticketCodeText');
+    const ticketGuestName = document.getElementById('ticketGuestName');
+    const ticketDateGuests = document.getElementById('ticketDateGuests');
+    const ticketTimeSlot = document.getElementById('ticketTimeSlot');
+    const qrCanvas = document.getElementById('ticketQrCanvas');
+    const printBtn = document.getElementById('printTicketBtn');
+
+    let chosenTime = '';
+    let latestTicketId = '';
+
+    function filterSession(sessionName) {
+      slotItems.forEach((item) => {
+        const s = item.getAttribute('data-session');
+        item.style.display = (sessionName === 'all' || s === sessionName) ? '' : 'none';
+      });
+    }
+
+    function buildWhatsAppMessage(ticketIdOverride) {
+      const nameVal = (document.getElementById('guestName')?.value || '').trim() || 'Guest';
+      const phoneVal = (document.getElementById('guestPhone')?.value || '').trim() || 'Not provided';
+      const dVal = dateSelect ? dateSelect.value : 'Today';
+      const gVal = guestSelect ? guestSelect.value : '2 guests';
+      const tVal = chosenTime || 'Slot pending';
+      const idVal = ticketIdOverride || latestTicketId || 'PENDING';
+
+      return [
+        '*COCOA CAFE · ENTRY PASS*',
+        `Ticket ID: *${idVal}*`,
+        `Guest: ${nameVal}`,
+        `Phone: ${phoneVal}`,
+        `Date: ${dVal}`,
+        `Guests: ${gVal}`,
+        `Time Slot: *${tVal}*`,
+        'Location: Virar West',
+        'Show your QR pass at entry.'
+      ].join('\n');
+    }
+
+    function updateWhatsAppLinks(ticketIdOverride) {
+      const msg = encodeURIComponent(buildWhatsAppMessage(ticketIdOverride));
+      const waUrl = `https://wa.me/${CAFE_WHATSAPP_NUMBER}?text=${msg}`;
+      if (whatsappPassBtn) whatsappPassBtn.href = waUrl;
+      if (ticketWhatsappShareBtn) ticketWhatsappShareBtn.href = waUrl;
+    }
+
+    function refreshSummary() {
+      const d = dateSelect ? dateSelect.value : 'Today';
+      const g = guestSelect ? guestSelect.value : '2 guests';
+      if (chosenTime) {
+        const text = `${d} · ${g} · ${chosenTime}`;
+        if (badge) badge.textContent = text;
+        if (summaryInput) summaryInput.value = text;
+      } else if (badge) {
+        badge.textContent = `${d} · ${g} · Tap a pill`;
+      }
+      updateWhatsAppLinks();
+    }
+
+    function drawEntryQr(canvas, payloadText) {
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      const cells = 21;
+      const cellSize = Math.floor(size / cells);
+      const offset = Math.floor((size - cellSize * cells) / 2);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+
+      let hash = 2166136261;
+      for (let i = 0; i < payloadText.length; i++) {
+        hash ^= payloadText.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      function isFinder(r, c) {
+        return (r < 7 && c < 7) || (r < 7 && c >= cells - 7) || (r >= cells - 7 && c < 7);
+      }
+
+      function finderFill(r, c) {
+        const lr = r >= cells - 7 ? r - (cells - 7) : r;
+        const lc = c >= cells - 7 ? c - (cells - 7) : c;
+        const border = lr === 0 || lr === 6 || lc === 0 || lc === 6;
+        const center = lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4;
+        return border || center;
+      }
+
+      ctx.fillStyle = '#140f0c';
+      for (let r = 0; r < cells; r++) {
+        for (let c = 0; c < cells; c++) {
+          let dark = false;
+          if (isFinder(r, c)) {
+            dark = finderFill(r, c);
+          } else {
+            hash = (hash * 1664525 + 1013904223) >>> 0;
+            dark = ((hash >>> 24) & 1) === 1;
+          }
+          if (dark) {
+            ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
+          }
+        }
+      }
+    }
+
+    sessionButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sessionButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterSession(btn.getAttribute('data-session') || 'Lunch');
+      });
+    });
+
+    slotCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        slotCards.forEach((c) => c.classList.remove('active'));
+        card.classList.add('active');
+        chosenTime = card.getAttribute('data-time') || '';
+        refreshSummary();
+      });
+    });
+
+    if (dateSelect) dateSelect.addEventListener('change', refreshSummary);
+    if (guestSelect) guestSelect.addEventListener('change', refreshSummary);
+    document.getElementById('guestName')?.addEventListener('input', () => updateWhatsAppLinks());
+    document.getElementById('guestPhone')?.addEventListener('input', () => updateWhatsAppLinks());
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        if (!chosenTime) {
+          e.preventDefault();
+          alert('Pehle left side se koi ek time pill select karein.');
+          return;
+        }
+
+        const nameVal = (document.getElementById('guestName')?.value || '').trim();
+        const phoneVal = (document.getElementById('guestPhone')?.value || '').trim();
+        const dVal = dateSelect ? dateSelect.value : 'Today';
+        const gVal = guestSelect ? guestSelect.value : '2 guests';
+        latestTicketId = 'CC-' + Math.floor(1000 + Math.random() * 9000);
+
+        if (ticketCodeText) ticketCodeText.textContent = latestTicketId;
+        if (ticketGuestName) ticketGuestName.textContent = nameVal || 'Guest';
+        if (ticketDateGuests) ticketDateGuests.textContent = `${dVal} · ${gVal}`;
+        if (ticketTimeSlot) ticketTimeSlot.textContent = chosenTime;
+
+        const qrPayload = `COCOA-CAFE|ID:${latestTicketId}|GUEST:${nameVal}|DATE:${dVal}|GUESTS:${gVal}|TIME:${chosenTime}|PHONE:${phoneVal}`;
+        drawEntryQr(qrCanvas, qrPayload);
+        updateWhatsAppLinks(latestTicketId);
+
+        if (ticketWrapper) {
+          ticketWrapper.classList.remove('d-none');
+          ticketWrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    }
+
+    if (printBtn) {
+      printBtn.addEventListener('click', () => window.print());
+    }
+
+    filterSession('Lunch');
+    refreshSummary();
+  })();
+</script>
+
+     
+
+        
+            
 
 <script>
   (function () {
