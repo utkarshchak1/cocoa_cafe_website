@@ -33,7 +33,7 @@
       <span class="badge rounded-pill px-3 py-2 mb-2 cocoa-pill-tag">Virar West · Priority Table Pass</span>
       <h1 class="display-5 fw-semibold mb-2">Reserve Your Table</h1>
       <p class="text-muted mx-auto mb-0" style="max-width: 580px;">
-        Pick your date, party size, and 1-hour time slot (starting 2:00 PM) to generate an instant QR &amp; WhatsApp entry pass.
+        Pick your date, party size, and 1-hour time slot (starting 2:00 PM) to generate an instant QR entry pass.
       </p>
     </div>
 
@@ -153,7 +153,7 @@
         <div class="cocoa-glass-panel p-4 mb-4">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <span class="cocoa-step-label">STEP 3 · GUEST DETAILS</span>
-            <span class="cocoa-tag">QR + WhatsApp</span>
+            <span class="cocoa-tag">Instant QR Pass</span>
           </div>
 
           <form id="bookingForm" action="https://docs.google.com/forms/d/e/TO_REPLACE_FORM_ID/formResponse" method="post" target="hidden_iframe">
@@ -163,7 +163,7 @@
             </div>
 
             <div class="mb-3">
-              <label for="guestPhone" class="form-label small text-muted mb-1">Phone / WhatsApp</label>
+              <label for="guestPhone" class="form-label small text-muted mb-1">Phone Number</label>
               <input type="tel" class="form-control cocoa-lounge-input" id="guestPhone" name="entry.100002" placeholder="+91 98XXX XXXXX" required>
             </div>
 
@@ -172,13 +172,10 @@
               <input type="text" class="form-control cocoa-lounge-input fw-semibold" id="selectedSlotSummary" name="entry.100003" placeholder="Select a time pill on the left" readonly required>
             </div>
 
-            <div class="d-grid gap-2">
+            <div class="d-grid">
               <button type="submit" class="btn rounded-pill py-2 cocoa-submit-btn">
                 Book &amp; Generate Entry Ticket
               </button>
-              <a id="whatsappPassBtn" href="https://wa.me/8007890850" target="_blank" rel="noopener noreferrer" class="btn rounded-pill py-2 cocoa-outline-btn text-center">
-                Send Entry Pass on WhatsApp
-              </a>
             </div>
           </form>
           <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
@@ -223,17 +220,15 @@
             </div>
 
             <div class="p-4 pt-3 text-center">
-              <div class="cocoa-qr-box mx-auto p-2 mb-2">
-                <canvas id="ticketQrCanvas" width="150" height="150" aria-label="Entry Pass QR Code"></canvas>
-              </div>
+              <div id="cocoaQrHolder" class="cocoa-qr-box mx-auto p-2 mb-2 d-flex justify-content-center align-items-center"></div>
               <div class="small text-muted mb-3">Scan at cafe entrance · Valid for selected slot</div>
 
               <div class="d-flex flex-wrap justify-content-center gap-2">
-                <a id="ticketWhatsappShareBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm rounded-pill px-3 cocoa-submit-btn">
-                  Share on WhatsApp
-                </a>
                 <button type="button" id="printTicketBtn" class="btn btn-sm rounded-pill px-3 cocoa-outline-btn">
-                  Save / Print
+                  Save / Print Pass
+                </button>
+                <button type="button" id="newBookingBtn" class="btn btn-sm rounded-pill px-3 cocoa-outline-btn">
+                  Book Another Slot
                 </button>
               </div>
             </div>
@@ -242,6 +237,132 @@
       </div>
     </div>
   </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+  (function () {
+    const dateSelect = document.getElementById('slotDateSelect');
+    const guestSelect = document.getElementById('slotGuestSelect');
+    const sessionButtons = document.querySelectorAll('#sessionPillBar .cocoa-session-pill');
+    const slotItems = document.querySelectorAll('#slotGrid .slot-item');
+    const slotCards = document.querySelectorAll('#slotGrid .cocoa-time-pill');
+    const badge = document.getElementById('selectedSlotBadge');
+    const summaryInput = document.getElementById('selectedSlotSummary');
+    const form = document.getElementById('bookingForm');
+
+    const ticketWrapper = document.getElementById('cocoaTicketWrapper');
+    const ticketCodeText = document.getElementById('ticketCodeText');
+    const ticketGuestName = document.getElementById('ticketGuestName');
+    const ticketDateGuests = document.getElementById('ticketDateGuests');
+    const ticketTimeSlot = document.getElementById('ticketTimeSlot');
+    const qrHolder = document.getElementById('cocoaQrHolder');
+    const printBtn = document.getElementById('printTicketBtn');
+    const newBookingBtn = document.getElementById('newBookingBtn');
+
+    let chosenTime = '';
+
+    function filterSession(sessionName) {
+      slotItems.forEach((item) => {
+        const s = item.getAttribute('data-session');
+        item.style.display = (sessionName === 'all' || s === sessionName) ? '' : 'none';
+      });
+    }
+
+    function refreshSummary() {
+      const d = dateSelect ? dateSelect.value : 'Today';
+      const g = guestSelect ? guestSelect.value : '2 guests';
+      if (chosenTime) {
+        const text = `${d} · ${g} · ${chosenTime}`;
+        if (badge) badge.textContent = text;
+        if (summaryInput) summaryInput.value = text;
+      } else if (badge) {
+        badge.textContent = `${d} · ${g} · Tap a pill`;
+      }
+    }
+
+    function renderQrPass(payloadText) {
+      if (!qrHolder) return;
+      qrHolder.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(qrHolder, {
+          text: payloadText,
+          width: 150,
+          height: 150,
+          colorDark: '#140f0c',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+    }
+
+    sessionButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sessionButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterSession(btn.getAttribute('data-session') || 'Lunch');
+      });
+    });
+
+    slotCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        slotCards.forEach((c) => c.classList.remove('active'));
+        card.classList.add('active');
+        chosenTime = card.getAttribute('data-time') || '';
+        refreshSummary();
+      });
+    });
+
+    if (dateSelect) dateSelect.addEventListener('change', refreshSummary);
+    if (guestSelect) guestSelect.addEventListener('change', refreshSummary);
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        if (!chosenTime) {
+          e.preventDefault();
+          alert('Pehle left side se koi ek time pill select karein.');
+          return;
+        }
+
+        const nameVal = (document.getElementById('guestName')?.value || '').trim();
+        const phoneVal = (document.getElementById('guestPhone')?.value || '').trim();
+        const dVal = dateSelect ? dateSelect.value : 'Today';
+        const gVal = guestSelect ? guestSelect.value : '2 guests';
+        const ticketId = 'CC-' + Math.floor(1000 + Math.random() * 9000);
+
+        if (ticketCodeText) ticketCodeText.textContent = ticketId;
+        if (ticketGuestName) ticketGuestName.textContent = nameVal || 'Guest';
+        if (ticketDateGuests) ticketDateGuests.textContent = `${dVal} · ${gVal}`;
+        if (ticketTimeSlot) ticketTimeSlot.textContent = chosenTime;
+
+        const qrPayload = `COCOA-CAFE|ID:${ticketId}|GUEST:${nameVal}|DATE:${dVal}|GUESTS:${gVal}|TIME:${chosenTime}|PHONE:${phoneVal}`;
+        renderQrPass(qrPayload);
+
+        if (ticketWrapper) {
+          ticketWrapper.classList.remove('d-none');
+          ticketWrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    }
+
+    if (printBtn) {
+      printBtn.addEventListener('click', () => window.print());
+    }
+
+    if (newBookingBtn) {
+      newBookingBtn.addEventListener('click', () => {
+        if (ticketWrapper) ticketWrapper.classList.add('d-none');
+        slotCards.forEach((c) => c.classList.remove('active'));
+        chosenTime = '';
+        if (summaryInput) summaryInput.value = '';
+        refreshSummary();
+      });
+    }
+
+    filterSession('Lunch');
+    refreshSummary();
+  })();
+</script>
 </section>
 
 <script>
