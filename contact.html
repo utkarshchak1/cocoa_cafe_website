@@ -247,7 +247,7 @@
 <script>
   (function () {
     // Replace with your 10-digit WhatsApp number with country code (e.g., 919876543210)
-    const CAFE_WHATSAPP_NUMBER = '910000000000';
+    const CAFE_WHATSAPP_NUMBER = '+918007890850';
 
     const dateSelect = document.getElementById('slotDateSelect');
     const guestSelect = document.getElementById('slotGuestSelect');
@@ -299,11 +299,11 @@
       ].join('\n');
     }
 
-    function updateWhatsAppLinks(ticketIdOverride) {
-      const msg = encodeURIComponent(buildWhatsAppMessage(ticketIdOverride));
-      const waUrl = `https://wa.me/${CAFE_WHATSAPP_NUMBER}?text=${msg}`;
-      if (whatsappPassBtn) whatsappPassBtn.href = waUrl;
-      if (ticketWhatsappShareBtn) ticketWhatsappShareBtn.href = waUrl;
+   function updateWhatsAppLinks(ticketIdOverride) {
+  const msg = encodeURIComponent(buildWhatsAppMessage(ticketIdOverride));
+  const waUrl = `https://wa.me/${CAFE_WHATSAPP_NUMBER}?text=${msg}`;
+  if (whatsappPassBtn) whatsappPassBtn.href = waUrl;
+  if (ticketWhatsappShareBtn) ticketWhatsappShareBtn.href = waUrl;
     }
 
     function refreshSummary() {
