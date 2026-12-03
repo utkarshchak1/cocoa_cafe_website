@@ -503,3 +503,57 @@ body.dark-mode .form-message {
         font-size: 46px;
     }
 }
+```css
+.cocoa-pill-tag {
+  background-color: rgba(212, 163, 115, 0.16);
+  color: #e6b88a;
+  border: 1px solid rgba(212, 163, 115, 0.35);
+  letter-spacing: 0.03em;
+}
+
+.cocoa-filter-btn {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: inherit;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.cocoa-filter-btn:hover,
+.cocoa-filter-btn.active {
+  background-color: #c68b59;
+  border-color: #c68b59;
+  color: #140f0c;
+  font-weight: 600;
+}
+
+.cocoa-cat-head {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.cocoa-menu-card {
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.03);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cocoa-menu-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(198, 139, 89, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.cocoa-price {
+  font-weight: 700;
+  color: #e6b88a;
+  white-space: nowrap;
+}
+
+.cocoa-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(198, 139, 89, 0.15);
+  color: #e6b88a;
+}
