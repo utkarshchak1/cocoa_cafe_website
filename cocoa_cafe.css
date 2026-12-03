@@ -557,3 +557,123 @@ body.dark-mode .form-message {
   background: rgba(198, 139, 89, 0.15);
   color: #e6b88a;
 }
+.cocoa-booking-card {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(198, 139, 89, 0.03));
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+}
+
+.cocoa-divider {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.cocoa-picker-select,
+.cocoa-input {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: inherit;
+  border-radius: 12px;
+  padding: 0.65rem 0.9rem;
+}
+
+.cocoa-picker-select option {
+  background-color: #1a1411;
+  color: #f5efe8;
+}
+
+.cocoa-input:focus,
+.cocoa-picker-select:focus {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: #c68b59;
+  color: inherit;
+  box-shadow: 0 0 0 0.2rem rgba(198, 139, 89, 0.22);
+}
+
+.cocoa-slot-card {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.85rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.cocoa-slot-card:hover {
+  border-color: rgba(198, 139, 89, 0.65);
+  background: rgba(198, 139, 89, 0.12);
+  transform: translateY(-2px);
+}
+
+.cocoa-slot-card.active {
+  border-color: #c68b59;
+  background: rgba(198, 139, 89, 0.25);
+  box-shadow: 0 8px 20px rgba(198, 139, 89, 0.22);
+}
+
+.cocoa-slot-time {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: inherit;
+}
+
+.cocoa-slot-sub {
+  font-size: 0.74rem;
+  color: #e6b88a;
+}
+
+.cocoa-submit-btn {
+  background-color: #c68b59;
+  border: 1px solid #c68b59;
+  color: #140f0c;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.cocoa-submit-btn:hover {
+  background-color: #d79c6a;
+  border-color: #d79c6a;
+  color: #140f0c;
+}
+
+.cocoa-outline-btn {
+  border: 1px solid rgba(198, 139, 89, 0.5);
+  color: #e6b88a;
+  background: transparent;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.cocoa-outline-btn:hover {
+  background-color: rgba(198, 139, 89, 0.16);
+  color: #f5d2ad;
+}
+
+.cocoa-ticket-card {
+  border-radius: 20px;
+  border: 1px dashed rgba(230, 184, 138, 0.55);
+  background: linear-gradient(135deg, rgba(198, 139, 89, 0.14), rgba(20, 15, 12, 0.92));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.cocoa-ticket-id,
+.cocoa-ticket-highlight {
+  color: #f3cfa8;
+}
+
+.cocoa-ticket-dash {
+  border-top: 1px dashed rgba(230, 184, 138, 0.35);
+  opacity: 1;
+}
+
+.cocoa-qr-box {
+  width: 204px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
