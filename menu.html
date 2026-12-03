@@ -1,411 +1,442 @@
-<section class="py-5">
+<section class="py-5 cocoa-menu-section">
   <div class="container">
-    <h1 class="mb-2">Cocoa Cafe Menu</h1>
-    <p class="text-muted mb-5">Freshly crafted brews, hot cocoa, boba lattes, mocktails, soups, salads, and cafe bites in Virar West. All prices are exclusive of applicable taxes.</p>
+    <!-- Header -->
+    <div class="text-center mb-4">
+      <span class="badge rounded-pill px-3 py-2 mb-2 cocoa-pill-tag">Virar West · 1 Year of Cocoa</span>
+      <h1 class="display-5 fw-semibold mb-2">Cocoa Cafe Menu</h1>
+      <p class="text-muted mx-auto mb-0" style="max-width: 620px;">
+        Signature brews, hot cocoa, boba lattes, mocktails, and comforting cafe plates. All prices are exclusive of applicable taxes.
+      </p>
+    </div>
 
-    <!-- Category 1: Cocoa Coffee Mocktails & Hot Cocoa -->
-    <h2 class="h4 mb-3">Cocoa Coffee Mocktails &amp; Hot Cocoa</h2>
-    <div class="row g-4 mb-5">
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Passionfruit &amp; T</h3>
-            <span class="fw-bold">₹360</span>
-          </div>
-          <p class="small text-muted mb-0">Signature coffee mocktail crafted at Cocoa Cafe.</p>
-        </div>
+    <!-- Category Filter Buttons -->
+    <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" id="menuFilterBar">
+      <button type="button" class="btn btn-sm rounded-pill px-3 cocoa-filter-btn active" data-filter="all">All Menu</button>
+      <button type="button" class="btn btn-sm rounded-pill px-3 cocoa-filter-btn" data-filter="coffee">Coffee &amp; Hot Cocoa</button>
+      <button type="button" class="btn btn-sm rounded-pill px-3 cocoa-filter-btn" data-filter="boba-mocktails">Boba &amp; Mocktails</button>
+      <button type="button" class="btn btn-sm rounded-pill px-3 cocoa-filter-btn" data-filter="food">Soup, Salad &amp; Bites</button>
+    </div>
+
+    <!-- Category 1: Coffee & Hot Cocoa -->
+    <div class="menu-group mb-5" data-category="coffee">
+      <div class="d-flex align-items-baseline justify-content-between border-bottom pb-2 mb-4 cocoa-cat-head">
+        <h2 class="h4 mb-0">Cocoa Coffee Mocktails &amp; Hot Cocoa</h2>
+        <span class="small text-muted">Warm &amp; Espresso Creations</span>
       </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Toffee Espresso Mocktini</h3>
-            <span class="fw-bold">₹300</span>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Belgium Hot Chocolate</h3>
+              <span class="cocoa-price">₹300</span>
+            </div>
+            <p class="small text-muted mb-2">Dark Belgian chocolate hot cocoa; also served with torched marshmallow &amp; optional croissant/tiramisu add-ons.</p>
+            <span class="cocoa-tag">House Favorite</span>
           </div>
-          <p class="small text-muted mb-0">Shaken toffee caramel paired with espresso.</p>
         </div>
-      </div>
 
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Pina-Presso</h3>
-            <span class="fw-bold">₹260</span>
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Passionfruit &amp; T</h3>
+              <span class="cocoa-price">₹360</span>
+            </div>
+            <p class="small text-muted mb-0">Bright passionfruit paired with espresso &amp; tonic notes.</p>
           </div>
-          <p class="small text-muted mb-0">Espresso topped over pineapple juice.</p>
         </div>
-      </div>
 
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Caffeinated Citrus Brew</h3>
-            <span class="fw-bold">₹260</span>
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Toffee Espresso Mocktini</h3>
+              <span class="cocoa-price">₹300</span>
+            </div>
+            <p class="small text-muted mb-0">Shaken toffee caramel blended with rich espresso.</p>
           </div>
-          <p class="small text-muted mb-0">Espresso topped over citrus/orange juice.</p>
         </div>
-      </div>
 
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Hazelnut Irish Coffee</h3>
-            <span class="fw-bold">₹300</span>
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Hazelnut Irish Coffee</h3>
+              <span class="cocoa-price">₹300</span>
+            </div>
+            <p class="small text-muted mb-0">Bold coffee topped with smooth hazelnut cream.</p>
           </div>
-          <p class="small text-muted mb-0">Rich coffee topped with hazelnut cream.</p>
         </div>
-      </div>
 
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Cranberry Brew</h3>
-            <span class="fw-bold">₹300</span>
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Cranberry Brew</h3>
+              <span class="cocoa-price">₹300</span>
+            </div>
+            <p class="small text-muted mb-0">Espresso balanced with crisp cranberry juice.</p>
           </div>
-          <p class="small text-muted mb-0">Espresso paired with tangy cranberry notes.</p>
         </div>
-      </div>
 
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Belgium Hot Chocolate</h3>
-            <span class="fw-bold">₹300</span>
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Pina-Presso</h3>
+              <span class="cocoa-price">₹260</span>
+            </div>
+            <p class="small text-muted mb-0">Espresso poured over tropical pineapple juice.</p>
           </div>
-          <p class="small text-muted mb-0">Dark Belgian chocolate hot cocoa served warm.</p>
+        </div>
+
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Caffeinated Citrus Brew</h3>
+              <span class="cocoa-price">₹260</span>
+            </div>
+            <p class="small text-muted mb-0">Espresso layered over refreshing citrus/orange juice.</p>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Category 2: Cold Coffee & Boba Latte -->
-    <h2 class="h4 mb-3">Cold Coffee &amp; Boba Latte</h2>
-    <div class="row g-4 mb-5">
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Dubai Pistachio Kunafa</h3>
-            <span class="fw-bold">₹450</span>
-          </div>
-          <p class="small text-muted mb-0">Cocoa recommended cold coffee special.</p>
-        </div>
+    <!-- Category 2: Cold Coffee, Boba & Mocktails -->
+    <div class="menu-group mb-5" data-category="boba-mocktails">
+      <div class="d-flex align-items-baseline justify-content-between border-bottom pb-2 mb-4 cocoa-cat-head">
+        <h2 class="h4 mb-0">Cold Coffee, Boba Latte &amp; Mocktails</h2>
+        <span class="small text-muted">Chilled Sips &amp; Fizz</span>
       </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Tiramisu Cold Coffee</h3>
-            <span class="fw-bold">₹350</span>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Dubai Pistachio Kunafa</h3>
+              <span class="cocoa-price">₹450</span>
+            </div>
+            <p class="small text-muted mb-2">Cocoa recommended cold coffee special.</p>
+            <span class="cocoa-tag">Recommended</span>
           </div>
-          <p class="small text-muted mb-0">Creamy tiramisu-inspired iced coffee.</p>
         </div>
-      </div>
 
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Nutella Cold Coffee</h3>
-            <span class="fw-bold">₹350</span>
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Tiramisu Cold Coffee</h3>
+              <span class="cocoa-price">₹350</span>
+            </div>
+            <p class="small text-muted mb-0">Velvety tiramisu-style cold coffee.</p>
           </div>
-          <p class="small text-muted mb-0">Rich hazelnut-chocolate cold coffee.</p>
         </div>
-      </div>
 
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Caramel Cold Coffee</h3>
-            <span class="fw-bold">₹350</span>
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Nutella Cold Coffee</h3>
+              <span class="cocoa-price">₹350</span>
+            </div>
+            <p class="small text-muted mb-0">Rich hazelnut-chocolate iced coffee.</p>
           </div>
-          <p class="small text-muted mb-0">Smooth caramel blended cold coffee.</p>
         </div>
-      </div>
 
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Thai Boba Tea</h3>
-            <span class="fw-bold">₹250</span>
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Caramel Cold Coffee</h3>
+              <span class="cocoa-price">₹350</span>
+            </div>
+            <p class="small text-muted mb-0">Smooth caramel blended cold coffee.</p>
           </div>
-          <p class="small text-muted mb-0">Chilled boba latte with classic tea notes.</p>
         </div>
-      </div>
 
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Matcha Boba Tea</h3>
-            <span class="fw-bold">₹300</span>
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Matcha Boba Tea</h3>
+              <span class="cocoa-price">₹300</span>
+            </div>
+            <p class="small text-muted mb-0">Earthy matcha tea paired with chewy boba.</p>
           </div>
-          <p class="small text-muted mb-0">Earthy matcha paired with boba pearls.</p>
         </div>
-      </div>
 
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Coffee Boba Latte</h3>
-            <span class="fw-bold">₹300</span>
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Coffee Boba Latte</h3>
+              <span class="cocoa-price">₹300</span>
+            </div>
+            <p class="small text-muted mb-0">Iced coffee latte served with boba pearls.</p>
           </div>
-          <p class="small text-muted mb-0">Iced coffee latte served with chewy boba.</p>
         </div>
-      </div>
-    </div>
 
-    <!-- Category 3: Mocktails -->
-    <h2 class="h4 mb-3">Mocktails</h2>
-    <div class="row g-4 mb-5">
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Mix Berry Mojito</h3>
-            <span class="fw-bold">₹200</span>
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Thai Boba Tea</h3>
+              <span class="cocoa-price">₹250</span>
+            </div>
+            <p class="small text-muted mb-0">Creamy Thai-style tea with boba.</p>
           </div>
-          <p class="small text-muted mb-0">Muddled mint with raspberry &amp; strawberry, sour mix &amp; fizz.</p>
         </div>
-      </div>
 
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Spicy Pineapple Jalapeño</h3>
-            <span class="fw-bold">₹250</span>
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Mix Berry Mojito</h3>
+              <span class="cocoa-price">₹200</span>
+            </div>
+            <p class="small text-muted mb-0">Muddled mint with raspberry &amp; strawberry, sour mix &amp; fizz.</p>
           </div>
-          <p class="small text-muted mb-0">Muddled jalapeño with pineapple juice &amp; fizz.</p>
         </div>
-      </div>
 
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Blueberry Iced Tea</h3>
-            <span class="fw-bold">₹250</span>
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Spicy Pineapple Jalapeño</h3>
+              <span class="cocoa-price">₹250</span>
+            </div>
+            <p class="small text-muted mb-0">Muddled jalapeño with pineapple juice &amp; fizz.</p>
           </div>
-          <p class="small text-muted mb-0">Shaken blueberry &amp; black tea cold brew.</p>
         </div>
-      </div>
 
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Sunrise Sour</h3>
-            <span class="fw-bold">₹300</span>
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Blueberry Iced Tea</h3>
+              <span class="cocoa-price">₹250</span>
+            </div>
+            <p class="small text-muted mb-0">Shaken blueberry &amp; black tea cold brew.</p>
           </div>
-          <p class="small text-muted mb-0">Cranberry topped over orange &amp; passion fruit with tonic.</p>
         </div>
-      </div>
 
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Basil Lemonade</h3>
-            <span class="fw-bold">₹200</span>
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Sunrise Sour</h3>
+              <span class="cocoa-price">₹300</span>
+            </div>
+            <p class="small text-muted mb-0">Cranberry topped over orange &amp; passion fruit with tonic.</p>
           </div>
-          <p class="small text-muted mb-0">Muddled basil with sour mix, fizz &amp; salt.</p>
         </div>
-      </div>
-    </div>
 
-    <!-- Category 4: Soup & Salad -->
-    <h2 class="h4 mb-3">Soup &amp; Salad</h2>
-    <div class="row g-4 mb-5">
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Buella Tessan Tomato (2)</h3>
-            <span class="fw-bold">₹360</span>
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Basil Lemonade</h3>
+              <span class="cocoa-price">₹200</span>
+            </div>
+            <p class="small text-muted mb-0">Muddled basil with sour mix, fizz &amp; salt.</p>
           </div>
-          <p class="small text-muted mb-0">Warm tomato soup selection from Cocoa Cafe.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Areforodo Ceesan Miegro</h3>
-            <span class="fw-bold">₹300</span>
-          </div>
-          <p class="small text-muted mb-0">Comforting soup bowl served fresh.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Crema De Mushroom</h3>
-            <span class="fw-bold">₹300</span>
-          </div>
-          <p class="small text-muted mb-0">Creamy mushroom soup with rich texture.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Merocean Cheromole Cottage Cheese [TO REPLACE]</h3>
-            <span class="fw-bold">₹450</span>
-          </div>
-          <p class="small text-muted mb-0">Fresh cafe salad with cottage cheese.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Avarado Cossar Salad (2)</h3>
-            <span class="fw-bold">₹400</span>
-          </div>
-          <p class="small text-muted mb-0">Crisp salad bowl crafted for dine-in.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Rainbow Huminus Bowl</h3>
-            <span class="fw-bold">₹460</span>
-          </div>
-          <p class="small text-muted mb-0">Colorful wholesome salad bowl.</p>
         </div>
       </div>
     </div>
 
-    <!-- Category 5: Appetiser & Quick Bites -->
-    <h2 class="h4 mb-3">Appetiser &amp; Quick Bites</h2>
-    <div class="row g-4 mb-5">
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Mediterranean Hummue Mezze Platter</h3>
-            <span class="fw-bold">₹420</span>
+    <!-- Category 3: Soup, Salad, Appetiser & Quick Bites -->
+    <div class="menu-group" data-category="food">
+      <div class="d-flex align-items-baseline justify-content-between border-bottom pb-2 mb-4 cocoa-cat-head">
+        <h2 class="h4 mb-0">Soup, Salad, Appetiser &amp; Quick Bites</h2>
+        <span class="small text-muted">Savory Plates &amp; Sharing</span>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Mediterranean Hummue Mezze Platter</h3>
+              <span class="cocoa-price">₹420</span>
+            </div>
+            <p class="small text-muted mb-2">Sharing appetiser platter crafted for table snacking.</p>
+            <span class="cocoa-tag">Great for Sharing</span>
           </div>
-          <p class="small text-muted mb-0">Sharing appetiser platter with hummus &amp; accompaniments.</p>
+        </div>
+
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Not Your Average Nachos</h3>
+              <span class="cocoa-price">₹420</span>
+            </div>
+            <p class="small text-muted mb-0">Loaded cafe nachos for a crisp savory bite.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Cheese &amp; Herb Mummsion Croquettee</h3>
+              <span class="cocoa-price">₹400</span>
+            </div>
+            <p class="small text-muted mb-0">Golden herb-infused cheese croquettes.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Indonesian Sambel Golek Settage Cheese</h3>
+              <span class="cocoa-price">₹400</span>
+            </div>
+            <p class="small text-muted mb-0">Flavorful cheese appetiser with warm spice notes.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Koreon Cochujung Bridge</h3>
+              <span class="cocoa-price">₹280</span>
+            </div>
+            <p class="small text-muted mb-0">Bold spiced appetiser from the cafe kitchen.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Roasted Garlic Potato Terrine</h3>
+              <span class="cocoa-price">₹300</span>
+            </div>
+            <p class="small text-muted mb-0">Layered potato terrine finished with roasted garlic.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Buella Tessan Tomato (2)</h3>
+              <span class="cocoa-price">₹360</span>
+            </div>
+            <p class="small text-muted mb-0">Warm tomato soup bowl.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Areforodo Ceesan Miegro</h3>
+              <span class="cocoa-price">₹300</span>
+            </div>
+            <p class="small text-muted mb-0">Comforting cafe soup selection.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Crema De Mushroom</h3>
+              <span class="cocoa-price">₹300</span>
+            </div>
+            <p class="small text-muted mb-0">Creamy mushroom soup with rich aroma.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Rainbow Huminus Bowl</h3>
+              <span class="cocoa-price">₹460</span>
+            </div>
+            <p class="small text-muted mb-0">Colorful wholesome salad bowl.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Avarado Cossar Salad (2)</h3>
+              <span class="cocoa-price">₹400</span>
+            </div>
+            <p class="small text-muted mb-0">Crisp salad bowl crafted fresh.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Merocean Cheromole Cottage Cheese [TO REPLACE]</h3>
+              <span class="cocoa-price">₹450</span>
+            </div>
+            <p class="small text-muted mb-0">Cottage cheese salad bowl.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Loaded Cheesy Fries</h3>
+              <span class="cocoa-price">₹390</span>
+            </div>
+            <p class="small text-muted mb-0">Crispy fries topped with generous cheese.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Lareel Potato Fries</h3>
+              <span class="cocoa-price">₹390</span>
+            </div>
+            <p class="small text-muted mb-0">Golden potato fries quick bite.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Frize: Salted / Peri Peri</h3>
+              <span class="cocoa-price">₹350</span>
+            </div>
+            <p class="small text-muted mb-0">Available in classic Salted or zesty Peri Peri.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="cocoa-menu-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-baseline gap-2">
+              <h3 class="h6 mb-1 fw-semibold">Banana Frize (2)</h3>
+              <span class="cocoa-price">₹350</span>
+            </div>
+            <p class="small text-muted mb-0">Crispy quick bite serving.</p>
+          </div>
         </div>
       </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Cheese &amp; Herb Mummsion Croquettee</h3>
-            <span class="fw-bold">₹400</span>
-          </div>
-          <p class="small text-muted mb-0">Crispy cheese and herb croquettes.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Koreon Cochujung Bridge</h3>
-            <span class="fw-bold">₹280</span>
-          </div>
-          <p class="small text-muted mb-0">Bold spiced appetiser from the cafe kitchen.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Indonesian Sambel Golek Settage Cheese</h3>
-            <span class="fw-bold">₹400</span>
-          </div>
-          <p class="small text-muted mb-0">Savory cheese appetiser with sambal-style kick.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Roasted Garlic Potato Terrine</h3>
-            <span class="fw-bold">₹300</span>
-          </div>
-          <p class="small text-muted mb-0">Layered potato terrine with roasted garlic flavor.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Not Your Average Nachos</h3>
-            <span class="fw-bold">₹420</span>
-          </div>
-          <p class="small text-muted mb-0">Loaded cafe nachos for snacking.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Frize: Salted / Peri Peri</h3>
-            <span class="fw-bold">₹350</span>
-          </div>
-          <p class="small text-muted mb-0">Quick bite fries available in Salted or Peri Peri.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Banana Frize (2)</h3>
-            <span class="fw-bold">₹350</span>
-          </div>
-          <p class="small text-muted mb-0">Crispy quick bite serving.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Loaded Cheesy Fries</h3>
-            <span class="fw-bold">₹390</span>
-          </div>
-          <p class="small text-muted mb-0">Golden fries topped generously with cheese.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-          <div class="d-flex justify-content-between align-items-start">
-            <h3 class="h5 mb-1">Lareel Potato Fries</h3>
-            <span class="fw-bold">₹390</span>
-          </div>
-          <p class="small text-muted mb-0">Crispy potato fries quick bite.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Highlights Table -->
-    <h2 class="h4 mb-3">Chef &amp; Cafe Highlights</h2>
-    <div class="table-responsive">
-      <table class="table table-bordered align-middle">
-        <thead>
-          <tr>
-            <th>Item</th>
-            <th>Category</th>
-            <th>Price</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Dubai Pistachio Kunafa</td>
-            <td>Cold Coffee Special</td>
-            <td>₹450</td>
-          </tr>
-          <tr>
-            <td>Mediterranean Hummue Mezze Platter</td>
-            <td>Appetiser</td>
-            <td>₹420</td>
-          </tr>
-          <tr>
-            <td>Loaded Cheesy Fries</td>
-            <td>Quick Bites</td>
-            <td>₹390</td>
-          </tr>
-        </tbody>
-      </table>
     </div>
   </div>
 </section>
 
+<script>
+  (function () {
+    const buttons = document.querySelectorAll('#menuFilterBar .cocoa-filter-btn');
+    const groups = document.querySelectorAll('.menu-group');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        groups.forEach((group) => {
+          const cat = group.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            group.style.display = '';
+          } else {
+            group.style.display = 'none';
+          }
+        });
+      });
+    });
+  })();
+</script>
+
+     
+     
+   
+     
+      
+     
+
+
+    
+
+  
+    
+   
 
            
                   
