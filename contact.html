@@ -238,7 +238,6 @@
     </div>
   </div>
 </section>
-
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script>
   (function () {
@@ -317,11 +316,18 @@
     if (guestSelect) guestSelect.addEventListener('change', refreshSummary);
 
     if (form) {
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', () => {
         if (!chosenTime) {
-          e.preventDefault();
-          alert('Pehle left side se koi ek time pill select karein.');
-          return;
+          const firstVisibleCard = Array.from(slotCards).find((c) => c.closest('.slot-item')?.style.display !== 'none');
+          const fallbackCard = firstVisibleCard || slotCards[0];
+          if (fallbackCard) {
+            slotCards.forEach((c) => c.classList.remove('active'));
+            fallbackCard.classList.add('active');
+            chosenTime = fallbackCard.getAttribute('data-time') || '2:00 PM';
+            refreshSummary();
+          } else {
+            chosenTime = '2:00 PM';
+          }
         }
 
         const nameVal = (document.getElementById('guestName')?.value || '').trim();
@@ -363,6 +369,10 @@
     refreshSummary();
   })();
 </script>
+
+
+   
+
 </section>
 
 <script>
