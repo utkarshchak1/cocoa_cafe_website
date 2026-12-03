@@ -314,7 +314,41 @@
 
     if (dateSelect) dateSelect.addEventListener('change', refreshSummary);
     if (guestSelect) guestSelect.addEventListener('change', refreshSummary);
+if (form) {
+  form.addEventListener('submit', () => {
+    if (!chosenTime) {
+      const firstVisible = Array.from(slotCards).find((c) => c.closest('.slot-item')?.style.display !== 'none');
+      const targetCard = firstVisible || slotCards[0];
+      if (targetCard) {
+        slotCards.forEach((c) => c.classList.remove('active'));
+        targetCard.classList.add('active');
+        chosenTime = targetCard.getAttribute('data-time') || '2:00 PM';
+        refreshSummary();
+      } else {
+        chosenTime = '2:00 PM';
+      }
+    }
 
+    const nameVal = (document.getElementById('guestName')?.value || '').trim();
+    const phoneVal = (document.getElementById('guestPhone')?.value || '').trim();
+    const dVal = dateSelect ? dateSelect.value : 'Today';
+    const gVal = guestSelect ? guestSelect.value : '2 guests';
+    const ticketId = 'CC-' + Math.floor(1000 + Math.random() * 9000);
+
+    if (ticketCodeText) ticketCodeText.textContent = ticketId;
+    if (ticketGuestName) ticketGuestName.textContent = nameVal || 'Guest';
+    if (ticketDateGuests) ticketDateGuests.textContent = `${dVal} · ${gVal}`;
+    if (ticketTimeSlot) ticketTimeSlot.textContent = chosenTime;
+
+    const qrPayload = `COCOA-CAFE|ID:${ticketId}|GUEST:${nameVal}|DATE:${dVal}|GUESTS:${gVal}|TIME:${chosenTime}|PHONE:${phoneVal}`;
+    renderQrPass(qrPayload);
+
+    if (ticketWrapper) {
+      ticketWrapper.classList.remove('d-none');
+      ticketWrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+}
     if (form) {
       form.addEventListener('submit', () => {
         if (!chosenTime) {
