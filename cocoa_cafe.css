@@ -1567,3 +1567,48 @@ body.dark-mode .form-message {
   background: #ffffff;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
 }
+.cocoa-time-pill {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.52rem 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.cocoa-time-pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(230, 184, 138, 0.65);
+  background: rgba(198, 139, 89, 0.14);
+}
+
+.cocoa-time-pill.active {
+  border-color: #e6b88a;
+  background: linear-gradient(135deg, #c68b59, #a86f40);
+  color: #140f0c;
+  box-shadow: 0 8px 20px rgba(198, 139, 89, 0.3);
+}
+
+.cocoa-time-main {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: inherit;
+}
+
+.cocoa-time-meta {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(198, 139, 89, 0.16);
+  color: #e6b88a;
+}
+
+.cocoa-time-pill.active .cocoa-time-meta {
+  background: rgba(20, 15, 12, 0.22);
+  color: #140f0c;
+}
