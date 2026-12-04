@@ -431,54 +431,6 @@ a:hover {
     max-width: none;
 }
 
-/* Dark Mode Override */
-body.dark-mode {
-    background-color: #1C1412;
-    color: #F5EDE6;
-}
-
-body.dark-mode h1,
-body.dark-mode h2,
-body.dark-mode h3,
-body.dark-mode .brand-name {
-    color: #F5EDE6;
-}
-
-body.dark-mode a {
-    color: #F5EDE6;
-}
-
-body.dark-mode .site-header,
-body.dark-mode .alt-surface,
-body.dark-mode .subpage-hero,
-body.dark-mode .cafe-card,
-body.dark-mode .form-card,
-body.dark-mode .menu-table {
-    background-color: #2B1E1A;
-    color: #F5EDE6;
-    border-color: #46322B;
-}
-
-body.dark-mode .slider-box,
-body.dark-mode .visit-box,
-body.dark-mode .theme-btn {
-    background-color: #1C1412;
-    color: #F5EDE6;
-    border-color: #46322B;
-}
-
-body.dark-mode .form-group input[type="text"],
-body.dark-mode .form-group input[type="email"],
-body.dark-mode .form-group input[type="number"] {
-    background-color: #1C1412;
-    color: #F5EDE6;
-    border-color: #5D4037;
-}
-
-body.dark-mode .form-message {
-    color: #F5EDE6;
-}
-
 /* Responsive Media Queries (Mobile-First) */
 @media (min-width: 768px) {
     h1 {
