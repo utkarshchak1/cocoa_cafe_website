@@ -29,19 +29,21 @@ const sliderCaption = document.getElementById("sliderCaption");
 const prevSlideBtn = document.getElementById("prevSlideBtn");
 const nextSlideBtn = document.getElementById("nextSlideBtn");
 
-const slides = ":images:gallery-1.jpeg",
+const slides = [
+    {
+        src: "images/gallery-1.jpeg",
         alt: "Cozy seating area and warm lighting inside Cocoa Cafe",
-        caption: "Cozy seating in Virar West [TO REPLACE]"
+        caption: "Cozy seating in Virar West"
     },
     {
-        src: ":images:gallery-2.jpeg",
+        src: "images/gallery-2.jpeg",
         alt: "Fresh coffee and dessert table setup at Cocoa Cafe",
-        
+        caption: "Fresh coffee and dessert table"
     },
     {
-        src: ":images:gallery-3.jpeg",
+        src: "images/gallery-3.jpeg",
         alt: "Evening snack and drink spread at Cocoa Cafe",
-        
+        caption: "Evening snack and drink spread"
     }
 ];
 
