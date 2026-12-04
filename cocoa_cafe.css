@@ -1608,3 +1608,8 @@ a:hover {
         gap: 10px;
     }
 }
+#navLinks.nav-list.show-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
