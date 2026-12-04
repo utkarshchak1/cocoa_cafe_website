@@ -1568,3 +1568,24 @@ a:hover {
   background: rgba(20, 15, 12, 0.22);
   color: #140f0c;
 }
+.slider-btn {
+    background-color: #4A2C22;
+    color: #FAF6F0;
+    border: 1px solid #4A2C22;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.slider-btn:hover {
+    background-color: #361F18;
+    border-color: #361F18;
+}
+
+.slider-btn:active {
+    transform: scale(0.97);
+}
