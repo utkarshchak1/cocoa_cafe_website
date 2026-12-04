@@ -1586,3 +1586,14 @@ a:hover {
     background-color: #361F18;
     border-color: #361F18;
 }
+@media (max-width: 768px) {
+    #navLinks.nav-list {
+        display: none;
+    }
+
+    #navLinks.nav-list.show-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
