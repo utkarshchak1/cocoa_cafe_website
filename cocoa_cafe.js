@@ -29,23 +29,41 @@ const sliderCaption = document.getElementById("sliderCaption");
 const prevSlideBtn = document.getElementById("prevSlideBtn");
 const nextSlideBtn = document.getElementById("nextSlideBtn");
 
-const slides = [
+<script>
+  const slides = [
     {
-        src: "images/gallery-1.jpeg",
-        alt: "Cozy seating area and warm lighting inside Cocoa Cafe",
-        caption: "Cozy seating in Virar West"
+      src: ":images:gallery-1.jpeg",
+      alt: "Cozy seating area and warm lighting inside Cocoa Cafe",
+      caption: "Cozy seating in Virar West"
     },
     {
-        src: "images/gallery-2.jpeg",
-        alt: "Fresh coffee and dessert table setup at Cocoa Cafe",
-        caption: "Fresh coffee and dessert table"
+      src: ":images:gallery-2.jpeg",
+      alt: "Fresh coffee and dessert table setup at Cocoa Cafe",
+      caption: "Fresh coffee and dessert table"
     },
     {
-        src: "images/gallery-3.jpeg",
-        alt: "Evening snack and drink spread at Cocoa Cafe",
-        caption: "Evening snack and drink spread"
+      src: ":images:gallery-3.jpeg",
+      alt: "Evening snack and drink spread at Cocoa Cafe",
+      caption: "Evening snack and drink spread"
     }
-];
+  ];
+
+  const sliderImg = document.getElementById("sliderImage");
+  const sliderCaption = document.getElementById("sliderCaption");
+  const nextBtn = document.getElementById("nextSlideBtn");
+  let currentIndex = 0;
+
+  if (sliderImg && nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % slides.length;
+      sliderImg.src = slides[currentIndex].src;
+      sliderImg.alt = slides[currentIndex].alt;
+      if (sliderCaption) {
+        sliderCaption.textContent = slides[currentIndex].caption;
+      }
+    });
+  }
+</script>
 
 let currentSlideIndex = 0;
 
