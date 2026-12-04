@@ -1678,3 +1678,9 @@ a:hover {
     font-size: 0.75rem;
     font-weight: 600;
 }
+#darkModeToggle,
+.dark-mode-toggle,
+.theme-toggle,
+[data-theme-toggle] {
+    display: none !important;
+}
