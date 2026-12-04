@@ -106,7 +106,8 @@ a:hover {
     padding-top: 8px;
 }
 
-.nav-list.show-menu {
+.nav-list.show-menu,
+#navLinks.nav-list.show-menu {
     display: flex;
 }
 
@@ -1596,20 +1597,4 @@ a:hover {
         flex-direction: column;
         gap: 10px;
     }
-}
-@media (max-width: 768px) {
-    #navLinks.nav-list {
-        display: none;
-    }
-
-    #navLinks.nav-list.show-menu {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-}
-#navLinks.nav-list.show-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
 }
