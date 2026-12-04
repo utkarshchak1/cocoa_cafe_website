@@ -1598,3 +1598,83 @@ a:hover {
         gap: 10px;
     }
 }
+/* Cocoa Cafe Menu Section Styling */
+.cocoa-menu-section {
+    background-color: #FAF6F0;
+    color: #361F18;
+}
+
+.cocoa-pill-tag {
+    background-color: #EFE3D5;
+    color: #4A2C22;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    border: 1px solid #DEC8B0;
+}
+
+.cocoa-menu-section h1,
+.cocoa-menu-section h2,
+.cocoa-menu-section h3 {
+    color: #4A2C22;
+}
+
+.cocoa-filter-btn {
+    background-color: #FFFFFF;
+    color: #4A2C22;
+    border: 1px solid #D9C3AC;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.cocoa-filter-btn:hover {
+    background-color: #F3E8DC;
+    color: #361F18;
+    border-color: #C87D55;
+}
+
+.cocoa-filter-btn.active {
+    background-color: #4A2C22;
+    color: #FAF6F0;
+    border-color: #4A2C22;
+    box-shadow: 0 3px 10px rgba(74, 44, 34, 0.18);
+}
+
+.cocoa-cat-head {
+    border-color: #E3D2C0 !important;
+}
+
+.cocoa-menu-card {
+    background-color: #FFFFFF;
+    border: 1px solid #EADCCF;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(74, 44, 34, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.cocoa-menu-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(74, 44, 34, 0.1);
+    border-color: #C87D55;
+}
+
+.cocoa-price {
+    background-color: #FAF6F0;
+    color: #4A2C22;
+    border: 1px solid #E2CEB8;
+    border-radius: 8px;
+    padding: 3px 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.cocoa-tag {
+    display: inline-block;
+    background-color: rgba(200, 125, 85, 0.14);
+    color: #9E5834;
+    border: 1px solid rgba(200, 125, 85, 0.35);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
