@@ -1684,3 +1684,81 @@ a:hover {
 [data-theme-toggle] {
     display: none !important;
 }
+/* Floating Cart Button & Drawer/Modal Styling */
+.cocoa-cart-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1050;
+  background-color: #4A2C22;
+  color: #FAF6F0;
+  border: 1px solid #C87D55;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-weight: 600;
+  box-shadow: 0 8px 22px rgba(74, 44, 34, 0.25);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.cocoa-cart-fab:hover {
+  background-color: #C87D55;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.cocoa-cart-badge {
+  background-color: #C87D55;
+  color: #FFFFFF;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-left: 6px;
+}
+
+.cocoa-qty-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid #D9C3AC;
+  background-color: #FAF6F0;
+  color: #4A2C22;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cocoa-qty-btn:hover {
+  background-color: #4A2C22;
+  color: #FAF6F0;
+  border-color: #4A2C22;
+}
+
+.cocoa-add-btn {
+  background-color: #FAF6F0;
+  color: #4A2C22;
+  border: 1px solid #D9C3AC;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 4px 12px;
+  transition: all 0.2s ease;
+}
+
+.cocoa-add-btn:hover {
+  background-color: #4A2C22;
+  color: #FAF6F0;
+  border-color: #4A2C22;
+}
+
+.cocoa-checkout-btn {
+  background-color: #4A2C22;
+  color: #FAF6F0;
+  border: none;
+  font-weight: 600;
+}
+
+.cocoa-checkout-btn:hover {
+  background-color: #C87D55;
+  color: #FFFFFF;
+}
